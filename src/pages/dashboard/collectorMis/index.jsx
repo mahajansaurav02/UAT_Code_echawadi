@@ -234,7 +234,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
   const [dashBoardforTalukaTab5, setDashBoardforTalukaTab5] = useState();
 
   //selectedYear
-  const [selectedYear, setSelectedYear] = useState('2025-2026');
+  const [selectedYear, setSelectedYear] = useState('2026-2027');
   const [showDistrictforStaticDashboard, setshowDistrictforStaticDashboard] = useState(false);
   const [sequenceA, setSequenceA] = useState();
   const [active, setActive] = useState(false);
@@ -294,26 +294,28 @@ export const IntroduceRow = ({ loading, visitData }) => {
   // }, [divisionCode]);
   const handleYearChange = async (e) => {
     // setSelectedYear('');
+    const year = e?.target?.value;
     console.log('Selected Year...', e?.target?.value);
     setSelectedYear(e?.target?.value);
 
-    if (e?.target?.value === '2022-2023') {
-      setshowStaticDashboard(true);
-      setshowPreDashboard(false);
-      setshowCurrentDashboard(false);
-      getStaticMISData();
-    }
+    // if (e?.target?.value === '2022-2023') {
+    //   setshowStaticDashboard(true);
+    //   setshowPreDashboard(false);
+    //   setshowCurrentDashboard(false);
+    //   getStaticMISData();
+    // }
 
-    if (e?.target?.value === '2023-2024' || e?.target?.value === '2024-2025') {
+    if (e?.target?.value !== '2026-2027' ) {
       setshowPreDashboard(true);
       setshowStaticDashboard(false);
       setshowCurrentDashboard(false);
-      getDashBoardDetails2023_2024_MDiv();
-      getDashBoardDetails1_2023_2024_DistricrGrid();
-      getDashBoardDetails2_2023_2024();
+      // ss
+      getDashBoardDetails2023_2024_MDiv(year); 
+      getDashBoardDetails1_2023_2024_DistricrGrid(divisionCode, year);
+      getDashBoardDetails2_2023_2024(divisionCode, districtCode, year);
     }
 
-    if (e?.target?.value === '2025-2026') {
+    if (e?.target?.value === '2026-27') {
       setshowCurrentDashboard(true);
       setshowPreDashboard(false);
       setshowStaticDashboard(false);
@@ -449,7 +451,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
     setOpen(false);
   };
   //Main Division grid
-  const getDashBoardDetails2023_2024_MDiv = async () => {
+  const getDashBoardDetails2023_2024_MDiv = async (year) => {
     // alert('data fetched');
 
     sendRequest(
@@ -459,7 +461,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
       //`${URLS.AuthURL}/adminDashboard?divisionCode=${''}`,
       // `${URLS.AuthURL}/adminDashboardUpdatedMIS?divisionCode=${''}`,
       // `${URLS.AuthURL}/adminDashboardUpdatedMIS?divisionCode=${''}`,
-      `${URLS.AuthURL}/adminDashboardUpdatedMISPre?divisionCode=${''}`,
+      `${URLS.AuthURL}/adminDashboardUpdatedMISPre?divisionCode=${''}&revenueYear=${year === undefined ? '' : year}`,
 
       'POST',
       null,
@@ -505,7 +507,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
         console.log(err, 'errror in Division Dashboard');
         //setshowSpin2(false);
       },
-      getDashBoardTotalCount2023_2024_TD(),
+      getDashBoardTotalCount2023_2024_TD(year),
       setIsLoading(false),
       setOpen(false),
       // getTab2Details(),
@@ -513,12 +515,12 @@ export const IntroduceRow = ({ loading, visitData }) => {
   };
   //-----------New ------
   //total Division 2023 2024
-  const getDashBoardTotalCount2023_2024_TD = async () => {
+  const getDashBoardTotalCount2023_2024_TD = async (year) => {
     //alert('data fetched');
     setIsLoading(true);
     setOpen(!open);
     sendRequest(
-      `${URLS.AuthURL}/getDivisionCountUpdatedMISPre?divisionCode=${''}`,
+      `${URLS.AuthURL}/getDivisionCountUpdatedMISPre?divisionCode=${''}&revenueYear=${year === undefined ? '' : year}`,
       //`${URLS.AuthURL}/getDivisionCount?divisionCode=${''}`,
       // `${URLS.AuthURL}/getDivisionCount?divisionCode=${
       //   divisioncode === undefined ? '' : divisioncode
@@ -553,12 +555,12 @@ export const IntroduceRow = ({ loading, visitData }) => {
     );
   };
 
-  const getDashBoardDetails1_2023_2024_DistricrGrid = async (divisioncode) => {
+  const getDashBoardDetails1_2023_2024_DistricrGrid = async (divisioncode,year) => {
     sendRequest(
       //`${URLS.AuthURL}/adminDashboard?divisionCode=${
       `${URLS.AuthURL}/adminDashboardUpdatedMISPre?divisionCode=${
         divisioncode === undefined ? '' : divisioncode
-      }`,
+      }&revenueYear=${year === undefined ? '' : year}`,
       // `${URLS.AuthURL}/getDivisionAndDTCount?divisionCode=${
       //   divisioncode === undefined ? '' : divisioncode
       // }&districtCode=${districtCode}`,
@@ -606,19 +608,19 @@ export const IntroduceRow = ({ loading, visitData }) => {
         setshowSpin(false);
       },
       setDashBoardDetail1_2023_2024_Dist([]),
-      getDashBoardTotalCount1_2023_2024_Dist(divisioncode),
+      getDashBoardTotalCount1_2023_2024_Dist(divisioncode,year),
       setIsLoading(false),
       setOpen(false),
     );
   };
-  const getDashBoardTotalCount1_2023_2024_Dist = async (divisioncode) => {
+  const getDashBoardTotalCount1_2023_2024_Dist = async (divisioncode,year) => {
     setIsLoading(true);
     setOpen(!open);
     sendRequest(
       // `${URLS.AuthURL}/getDivisionCount?divisionCode=${
       `${URLS.AuthURL}/getDivisionCountUpdatedMISPre?divisionCode=${
         divisioncode === undefined ? '' : divisioncode
-      }`,
+      }&revenueYear=${year === undefined ? '' : year}`,
       'POST',
       null,
       (r) => {
@@ -646,12 +648,12 @@ export const IntroduceRow = ({ loading, visitData }) => {
     );
   };
 
-  const getDashBoardDetails2_2023_2024 = async (divisioncode, districtCode) => {
+  const getDashBoardDetails2_2023_2024 = async (divisioncode, districtCode,selectedYear) => {
     // alert(districtCode);
     sendRequest(
       `${URLS.AuthURL}/adminDashboardTalukaDetailPre?divisionCode=${
         divisioncode === undefined ? '' : divisioncode
-      }&districtCode=${districtCode === undefined ? '' : districtCode}`,
+      }&districtCode=${districtCode === undefined ? '' : districtCode}&revenueYear=${selectedYear === undefined ? '' : selectedYear}`,
       'POST',
       null,
       (res) => {
@@ -2022,6 +2024,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
             <MenuItem value="2023-2024">2023-2024</MenuItem>
             <MenuItem value="2024-2025">2024-2025</MenuItem>
             <MenuItem value="2025-2026">2025-2026</MenuItem>
+            <MenuItem value="2026-2027">2026-2027</MenuItem>
           </Select>
         </FormControl>
       </div>
@@ -2349,7 +2352,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
                                             setDistricts(r.districtCode);
                                             // get list of district when click division
                                             getDashBoardDetails1_2023_2024_DistricrGrid(
-                                              r.divisionCode,
+                                              r.divisionCode,selectedYear
                                             );
                                             setshowDistrict(true);
                                           }
@@ -2592,6 +2595,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
                                                     getDashBoardDetails2_2023_2024(
                                                       r.divisionCode,
                                                       r.districtCode,
+                                                      selectedYear,
                                                     );
                                                     setshowTaluka(true);
                                                   }
@@ -7080,7 +7084,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
                                             setDistricts(r.districtCode);
                                             // get list of district when click division
                                             getDashBoardDetails1_2023_2024_DistricrGrid(
-                                              r.divisionCode,
+                                              r.divisionCode,selectedYear
                                             );
                                             setshowDistrict(true);
                                           }
@@ -7324,6 +7328,7 @@ export const IntroduceRow = ({ loading, visitData }) => {
                                                     getDashBoardDetails2_2023_2024(
                                                       r.divisionCode,
                                                       r.districtCode,
+                                                      selectedYear,
                                                     );
                                                     setshowTaluka(true);
                                                   }

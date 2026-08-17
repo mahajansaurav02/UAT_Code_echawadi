@@ -717,7 +717,12 @@ export default defineConfig({
           path: '/form/village-form-19/table-form',
           component: './form/village-form-19/table-form',
         },
-
+{
+          name: 'Village Gram Adarsh Takta',
+          icon: 'smile',
+          path: '/form/gram-adarsh-takta/village-form',
+          component: './form/gram-adarsh-takta/village-form',
+        },
         {
           name: 'Target',
           icon: 'smile',
@@ -1071,6 +1076,13 @@ export default defineConfig({
           component: './reports/Form15',
         },
         {
+
+          name: 'Gram Adarsh Takta',
+          icon: 'smile',
+          path: '/reports/Gram-Adarsh-Chart',
+          component: './reports/Gram-Adarsh-Chart',
+        },
+        {
           name: 'Form 17',
           icon: 'smile',
           path: '/reports/village-form-17',
@@ -1252,23 +1264,25 @@ export default defineConfig({
       name: 'dashboard',
       icon: 'dashboard',
       routes: [
-        {
-          path: '/dashboard',
-          redirect: '/dashboard/analysis',
+         {
+          //name: 'Home Page',
+          // icon: 'smile',
+          path: '/homepageDYSLR',
+          component: './homepageDYSLR',
         },
-        {
-          name: 'Collector Dashboard',
-          icon: 'smile',
-          path: '/dashboard/analysis',
-          component: './dashboard/analysis',
-        },
-        {
-          name: 'Mis',
-          icon: 'smile',
-          path: '/dashboard/collectorMis',
-          component: './dashboard/collectorMis',
-          layout: false,
-        },
+        // {
+        //   name: 'Collector Dashboard',
+        //   icon: 'smile',
+        //   path: '/dashboard/analysis',
+        //   component: './dashboard/analysis',
+        // },
+        // {
+        //   name: 'Mis',
+        //   icon: 'smile',
+        //   path: '/dashboard/collectorMis',
+        //   component: './dashboard/collectorMis',
+        //   layout: false,
+        // },
 
         // {
         //   name: 'Supervisor Dashboard',

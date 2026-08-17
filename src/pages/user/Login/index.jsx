@@ -220,13 +220,14 @@ const Login = () => {
           const ROLES = JSON.parse(localStorage.getItem('roles'));
 
           if (ROLES[0] === 'ROLE_COLLECTOR') {
-            message.error(
-              intl.formatMessage({
-                id: 'pages.login.failure',
-                defaultMessage: 'Login failed, please try again!',
-              }),
-              2,
-            );
+            // message.error(
+            //   intl.formatMessage({
+            //     id: 'pages.login.failure',
+            //     defaultMessage: 'Login failed, please try again!',
+            //   }),
+            //   2,
+            // );
+            history.push('/dashboard');
           } else if (ROLES[0] === 'ROLE_DYSLR') {
             history.push('/homepageDYSLR');
           } else {

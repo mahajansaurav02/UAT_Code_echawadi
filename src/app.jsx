@@ -567,7 +567,12 @@ export const layout = ({ initialState }) => {
             path: '/form/village-form-19/table-form',
             component: './form/village-form-19/table-form',
           },
-
+{
+            name: 'Village Gram Adarsh Takta',
+            icon: 'smile',
+            path: '/form/gram-adarsh-takta/village-form',
+            component: './form/gram-adarsh-takta/village-form',
+          },
           {
             name: 'Target',
             icon: 'smile',
@@ -838,6 +843,13 @@ export const layout = ({ initialState }) => {
             icon: 'smile',
             path: '/reports/Form15',
             component: './reports/Form15',
+          },
+           {
+
+            name: 'Gram Adarsh Takta',
+            icon: 'smile',
+            path: '/reports/Gram-Adarsh-Chart',
+            component: './reports/Gram-Adarsh-Chart',
           },
           {
             name: 'Form 17',

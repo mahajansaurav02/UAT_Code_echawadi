@@ -51,6 +51,7 @@ import EducationalCess from './en-US/EducationalCess';
 import RojgarlaguRojgarHami from './en-US/RojgarlaguRojgarHami';
 import abhiprayYadi  from './en-US/abhiprayYadi';
 import daptarTapasni  from './en-US/daptarTapasni';
+import gramAdarshTakta from './en-US/gramAdarshTakta';
 
 export default {
   'navBar.lang': 'Languages',
@@ -114,5 +115,7 @@ export default {
   
   ...daptarTapasni,
   ...abhiprayYadi,
+    ...gramAdarshTakta
+
 
 };

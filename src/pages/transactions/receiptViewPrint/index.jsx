@@ -385,13 +385,20 @@ class ComponentToPrint extends React.Component {
               </tr>
             )}
             {this.props.modeOfPayment != null &&
-              (this.props.modeOfPayment === 'Cheque' || this.props.modeOfPayment === 'DD') && (
+              (this.props.modeOfPayment === 'Cheque' || this.props.modeOfPayment === 'DD' || this.props.modeOfPayment === 'Online') && (
                 <>
                   <tr>
                     <b>
                       <th>देय पद्धत:</th>
-                      <td>{this.props.modeOfPayment === 'Cheque' ? 'धनादेश' : 'डिमांड ड्राफ्ट'}</td>
-                    </b>
+<td>
+  {this.props.modeOfPayment === 'Cheque'
+    ? 'धनादेश'
+    : this.props.modeOfPayment === 'Online'
+      ? 'ऑनलाइन'
+      : this.props.modeOfPayment === 'Cash'
+        ? 'रोख'
+        : 'डिमांड ड्राफ्ट'}
+</td>                  </b>
                   </tr>
                   <tr>
                     <td>

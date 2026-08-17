@@ -186,6 +186,7 @@ function EducationalCess() {
         village={textForVillage}
         taluka={talukaName}
         district={districtName}
+        revenueYear={revenueYear}
         dataToMap={tableData}
       />
     </>
@@ -239,7 +240,7 @@ class ComponentToPrint extends React.Component {
                 <th colSpan="9">
                   <h3 style={{ color: 'red' }}>
                     <b>
-                      <FormattedMessage id="EducationalCess.form.revenueYear" />
+                      <FormattedMessage id="EducationalCess.form.revenueYear" /> {this.props.revenueYear}
                     </b>
                   </h3>
                 </th>

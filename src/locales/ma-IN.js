@@ -33,6 +33,7 @@ import villageForm19 from './ma-IN/villageForm19';
 import form14 from './ma-IN/form14';
 import villageForm7A from './ma-IN/villageForm7A';
 import villageForm7B from './ma-IN/villageForm7B';
+import gramAdarshTakta from './ma-IN/gramAdarshTakta';
 
 // import villageForm7B from './ma-IN/villageForm7B';
 
@@ -117,4 +118,6 @@ export default {
 
   ...daptarTapasni,
   ...abhiprayYadi,
+    ...gramAdarshTakta
+
 };

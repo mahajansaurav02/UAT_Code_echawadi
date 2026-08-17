@@ -122,8 +122,8 @@ const BasicForm = () => {
     setAmountOfVpValue(parseInt(localCessValue) ? parseInt(localCessValue) : null);
     setAssesmentValue(
       parseInt(amountOfLrValue != null ? amountOfLrValue : 0) +
-        parseInt(amountOfLcValue != null ? amountOfLcValue : 0) +
-        parseInt(amountOfVpValue != null ? amountOfVpValue : 0),
+      parseInt(amountOfLcValue != null ? amountOfLcValue : 0) +
+      parseInt(amountOfVpValue != null ? amountOfVpValue : 0),
     );
     form.setFieldsValue({
       amountOfJm: amountOfLrValue,
@@ -175,7 +175,7 @@ const BasicForm = () => {
           // console.log('khataNumbers', res.data);
           setStateForKSearch(true);
         },
-        (err) => {},
+        (err) => { },
       );
     }
   };
@@ -387,11 +387,66 @@ const BasicForm = () => {
       return console.log('To date is required');
     }
 
-    if (!inputParamsForAdd.localCess || !inputParamsForAdd.localCessAmount) {
-      console.log('Local Cess and is required');
-      setIsLoading(false);
-      return message.error('Local Cess and Amount is required');
-    }
+
+  // Helper function to check if value is empty/invalid
+  const isEmpty = (val) => {
+    return val === undefined || 
+           val === null || 
+           val === '' || 
+           val === '0' || 
+           val === 0;
+  };
+  
+  // Check if Local Cess is completely filled (dropdown + amount)
+  const isLocalCessFilled = !isEmpty(inputParamsForAdd.localCess) && !isEmpty(inputParamsForAdd.localCessAmount);
+  
+  // Check if Other Local Cess is completely filled (dropdown + amount)
+  const isOtherLocalCessFilled = !isEmpty(inputParamsForAdd.otherLocalCess) && !isEmpty(inputParamsForAdd.otherLocalCessAmount);
+  
+  // SCENARIO 1: Both are empty -> Error
+  if (isEmpty(inputParamsForAdd.localCess) && isEmpty(inputParamsForAdd.otherLocalCess) &&
+      isEmpty(inputParamsForAdd.localCessAmount) && isEmpty(inputParamsForAdd.otherLocalCessAmount)) {
+    setIsLoading(false);
+    message.error('कृपया स्थानिक उपकरांसह किंवा स्थानिक उपकरमुक्त दोघांपैकी एक भरणे आवश्यक आहे!');
+    return;
+  }
+  
+  // SCENARIO 2: Local Cess dropdown selected but amount missing -> Error
+  if (!isEmpty(inputParamsForAdd.localCess) && isEmpty(inputParamsForAdd.localCessAmount)) {
+    setIsLoading(false);
+    message.error('कृपया स्थानिक उपकराची रक्कम भरा!');
+    return;
+  }
+  
+  // SCENARIO 3: Local Cess amount entered but dropdown not selected -> Error
+  if (!isEmpty(inputParamsForAdd.localCessAmount) && isEmpty(inputParamsForAdd.localCess)) {
+    setIsLoading(false);
+      message.error('कृपया स्थानिक उपकर निवडा!');
+    return;
+  }
+  
+  // SCENARIO 4: Other Local Cess dropdown selected but amount missing -> Error
+  if (!isEmpty(inputParamsForAdd.otherLocalCess) && isEmpty(inputParamsForAdd.otherLocalCessAmount)) {
+    setIsLoading(false);
+    message.error('कृपया इतर स्थानिक उपकराची रक्कम भरा!');
+    return;
+  }
+  
+  // SCENARIO 5: Other Local Cess amount entered but dropdown not selected -> Error
+  if (!isEmpty(inputParamsForAdd.otherLocalCessAmount) && isEmpty(inputParamsForAdd.otherLocalCess)) {
+    setIsLoading(false);
+    message.error('कृपया इतर स्थानिक उपकर निवडा!');
+    return;
+  }
+
+
+
+    // if (!inputParamsForAdd.localCess || !inputParamsForAdd.localCessAmount) {
+
+    //   console.log('Local Cess and is required');
+    //   setIsLoading(false);
+    //   return message.error('Local Cess and Amount is required');
+    // }
     if (location.state?.pageMode === 'Edit') {
       sendRequest(
         `${URLS.BaseURL}/form17/editForm17`,
@@ -682,47 +737,47 @@ const BasicForm = () => {
                 >
                   {(location.state?.pageMode === 'Add' ||
                     location.state?.pageMode === undefined) && (
-                    <Button
-                      disabled={flagForSearch}
-                      onClick={() => {
-                        if (textForVillage && revenueYear && khataNoText) {
-                          setAffectedAreaValue();
-                          setTotalAreaInUOM();
-                          setTotalAreaValue();
-                          form.setFieldsValue({
-                            personLiable: '',
-                            surveyHissaNo: '',
-                          });
-                          let flag = false;
-                          // console.log('List-->', khataNumbersList);
-                          for (var index = 0; index < khataNumbersList.length; index++) {
-                            // console.log(khataNumbersList[index]);
-                            if (khataNoText === khataNumbersList[index]) {
-                              flag = true;
+                      <Button
+                        disabled={flagForSearch}
+                        onClick={() => {
+                          if (textForVillage && revenueYear && khataNoText) {
+                            setAffectedAreaValue();
+                            setTotalAreaInUOM();
+                            setTotalAreaValue();
+                            form.setFieldsValue({
+                              personLiable: '',
+                              surveyHissaNo: '',
+                            });
+                            let flag = false;
+                            // console.log('List-->', khataNumbersList);
+                            for (var index = 0; index < khataNumbersList.length; index++) {
+                              // console.log(khataNumbersList[index]);
+                              if (khataNoText === khataNumbersList[index]) {
+                                flag = true;
+                              }
                             }
-                          }
-                          getDetailBykhatNo();
+                            getDetailBykhatNo();
 
-                          // if (flag) {
-                          //   message.info('Record Already Exists..');
-                          // } else if (!flag) {
-                          //   console.log('unique..');
-                          // }
-                        } else if (textForVillage == null) {
-                          message.info('Please Select Village');
-                          /*  disableButtonTimer(); */
-                        } else if (revenueYear == null) {
-                          message.info('Please Select Revenue Year');
-                          /*  disableButtonTimer(); */
-                        } else if (khataNoText == null) {
-                          message.info('Please Select Khata Number');
-                        }
-                      }}
-                      type="primary"
-                    >
-                      <FormattedMessage id="oneTimeEntry.table.search" />
-                    </Button>
-                  )}
+                            // if (flag) {
+                            //   message.info('Record Already Exists..');
+                            // } else if (!flag) {
+                            //   console.log('unique..');
+                            // }
+                          } else if (textForVillage == null) {
+                            message.info('Please Select Village');
+                            /*  disableButtonTimer(); */
+                          } else if (revenueYear == null) {
+                            message.info('Please Select Revenue Year');
+                            /*  disableButtonTimer(); */
+                          } else if (khataNoText == null) {
+                            message.info('Please Select Khata Number');
+                          }
+                        }}
+                        type="primary"
+                      >
+                        <FormattedMessage id="oneTimeEntry.table.search" />
+                      </Button>
+                    )}
                 </Col>
               </Row>
             )}
@@ -771,33 +826,33 @@ const BasicForm = () => {
                 <Col xl={7} lg={7} md={7} sm={24} xs={24}>
                   {(location.state?.pageMode === 'Add' ||
                     location.state?.pageMode === undefined) && (
-                    <Form.Item
-                      label={<FormattedMessage id="villageForm17.table.surveyNo" />}
-                      name="surveyHissaNo"
-                      rules={[
-                        // {
-                        //   required: true,
-                        //   message: 'SurveyNo',
-                        // },
-                        {
-                          max: 18,
-                        },
-                      ]}
-                    >
-                      <Select
-                        // disabled={
-                        //   location.state?.pageMode === 'View' || location.state?.pageMode === 'Edit'
-                        // }
-                        disabled
-                        options={surveyHissaNumberValue}
-                        value={surveyHissaNoValue}
-                        onSelect={(value) => {
-                          getTotalAreaAndUom(value);
-                        }}
-                        placeholder="Select Survey Number"
-                      />
-                    </Form.Item>
-                  )}
+                      <Form.Item
+                        label={<FormattedMessage id="villageForm17.table.surveyNo" />}
+                        name="surveyHissaNo"
+                        rules={[
+                          // {
+                          //   required: true,
+                          //   message: 'SurveyNo',
+                          // },
+                          {
+                            max: 18,
+                          },
+                        ]}
+                      >
+                        <Select
+                          // disabled={
+                          //   location.state?.pageMode === 'View' || location.state?.pageMode === 'Edit'
+                          // }
+                          disabled
+                          options={surveyHissaNumberValue}
+                          value={surveyHissaNoValue}
+                          onSelect={(value) => {
+                            getTotalAreaAndUom(value);
+                          }}
+                          placeholder="Select Survey Number"
+                        />
+                      </Form.Item>
+                    )}
                   {(location.state?.pageMode === 'Edit' || location.state?.pageMode === 'View') && (
                     <Form.Item
                       label={<FormattedMessage id="villageForm17.table.surveyNo" />}
@@ -811,32 +866,32 @@ const BasicForm = () => {
                 <Col xl={7} lg={7} md={7} sm={24} xs={24}>
                   {(location.state?.pageMode === 'Add' ||
                     location.state?.pageMode === undefined) && (
-                    <Form.Item
-                      label={<FormattedMessage id="villageForm17.table.surveyNo" />}
-                      name="surveyHissaNo"
-                      rules={[
-                        // {
-                        //   required: true,
-                        //   message: 'SurveyNo',
-                        // },
-                        {
-                          max: 18,
-                        },
-                      ]}
-                    >
-                      <Select
-                        disabled={
-                          location.state?.pageMode === 'View' || location.state?.pageMode === 'Edit'
-                        }
-                        options={surveyHissaNumberValue}
-                        value={surveyHissaNoValue}
-                        onSelect={(value) => {
-                          getTotalAreaAndUom(value);
-                        }}
-                        placeholder="Select Survey Number"
-                      />
-                    </Form.Item>
-                  )}
+                      <Form.Item
+                        label={<FormattedMessage id="villageForm17.table.surveyNo" />}
+                        name="surveyHissaNo"
+                        rules={[
+                          // {
+                          //   required: true,
+                          //   message: 'SurveyNo',
+                          // },
+                          {
+                            max: 18,
+                          },
+                        ]}
+                      >
+                        <Select
+                          disabled={
+                            location.state?.pageMode === 'View' || location.state?.pageMode === 'Edit'
+                          }
+                          options={surveyHissaNumberValue}
+                          value={surveyHissaNoValue}
+                          onSelect={(value) => {
+                            getTotalAreaAndUom(value);
+                          }}
+                          placeholder="Select Survey Number"
+                        />
+                      </Form.Item>
+                    )}
                   {(location.state?.pageMode === 'Edit' || location.state?.pageMode === 'View') && (
                     <Form.Item
                       label={<FormattedMessage id="villageForm17.table.surveyNo" />}
@@ -855,14 +910,14 @@ const BasicForm = () => {
                   <Form.Item
                     label={<FormattedMessage id="formLanguage.table.totalArea" />}
                     name="totalArea"
-                    // rules={[
-                    //   {
-                    //     required: true,
-                    //     // message: 'Please Enter total area1111',
-                    //     message: 'Total Area should be greater that or Equal to Affected Area',
-                    //     //'Please Enter total area1111'
-                    //   },
-                    // ]}
+                  // rules={[
+                  //   {
+                  //     required: true,
+                  //     // message: 'Please Enter total area1111',
+                  //     message: 'Total Area should be greater that or Equal to Affected Area',
+                  //     //'Please Enter total area1111'
+                  //   },
+                  // ]}
                   >
                     <Input.Group compact>
                       {/* <Input disabled style={{ width: '60%' }} value={totalAreaValue} /> */}
@@ -880,14 +935,14 @@ const BasicForm = () => {
                   <Form.Item
                     label={<FormattedMessage id="formLanguage.table.totalArea" />}
                     name="totalArea"
-                    // rules={[
-                    //   {
-                    //     required: true,
-                    //     // message: 'Please Enter total area1111',
-                    //     message: 'Total Area should be greater that or Equal to Affected Area',
-                    //     //'Please Enter total area1111'
-                    //   },
-                    // ]}
+                  // rules={[
+                  //   {
+                  //     required: true,
+                  //     // message: 'Please Enter total area1111',
+                  //     message: 'Total Area should be greater that or Equal to Affected Area',
+                  //     //'Please Enter total area1111'
+                  //   },
+                  // ]}
                   >
                     <Input.Group compact>
                       {/* <Input disabled style={{ width: '60%' }} value={totalAreaValue} /> */}
@@ -1233,10 +1288,6 @@ const BasicForm = () => {
                   label={<FormattedMessage id="villageForm17.table.localCess" />}
                   name="localCess"
                   rules={[
-                    {
-                      required: true,
-                      message: '',
-                    },
                     {
                       validator: (_, value) => {
                         // If either select has value OR input has value
@@ -1593,88 +1644,96 @@ const BasicForm = () => {
                 {(location.state?.pageMode === 'Add' ||
                   location.state?.pageMode === undefined ||
                   location.state?.pageMode === 'Edit') && (
-                  <Button
-                    type="primary"
-                    htmlType="submit"
-                    loading={isLoading}
-                    style={{ marginLeft: 25 }}
-                    onClick={() => {
-                      let flagForCess;
+                    <Button
+                      type="primary"
+                      htmlType="submit"
+                      loading={isLoading}
+                      style={{ marginLeft: 25 }}
+                      onClick={() => {
+                        let flagForCess;
 
-                      // console.log('saveFlag', saveFlag);
-                      if (location.state?.pageMode === 'Add') {
-                        if (
-                          saveFlag &&
-                          datevalidFlag &&
-                          radiovalue &&
-                          (localCess || otherLocalCess)
-                        ) {
-                          onFinish();
-                          // console.log('Called');
-                        } else {
-                          // if (totalAreaValue < affectedAreaValue) {
-                          if (totalAreaValue >= affectedAreaValue) {
-                            console.log('error ssm 1');
-                            message.error(
-                              'Affected Area should be Less that or Equal to Total Area1',
-                            );
-                          } else if (
-                            new Date(periodFromDateForValid) > new Date(periodToDateForValid) ||
-                            new Date(periodToDateForValid) < new Date(periodFromDateForValid)
+                        // console.log('saveFlag', saveFlag);
+                        if (location.state?.pageMode === 'Add') {
+                          if (
+                            saveFlag &&
+                            datevalidFlag &&
+                            radiovalue &&
+                            (localCess || otherLocalCess)
                           ) {
-                            message.error('Period To-Date Must be greater than From-Date');
-                          } else if (radiovalue == null && location.state.pageMode == 'Add') {
-                            message.info('Please Select Khata No or Makta No as option !');
-                          }
-                          // else if (
-                          //   location.state.pageMode == 'Add' &&
-                          //   (otherLocalCess == null || localCess == null)
-                          // ) {
-                          //   message.info('Please Mention Local Cess or Other Local Cess !');
-                          // }
-                        }
-                      } else {
-                        if (saveFlag && datevalidFlag) {
-                          onFinish();
-                          // console.log('Called');
-                        } else {
-                          // if (totalAreaValue < affectedAreaValue) {
-                          if (totalAreaValue >= affectedAreaValue) {
-                            message.error(
-                              'Affected Area should be Less that or Equal to Total Area2',
-                            );
-                          } else if (
-                            new Date(periodFromDateForValid) > new Date(periodToDateForValid) ||
-                            new Date(periodToDateForValid) < new Date(periodFromDateForValid)
-                          ) {
-                            message.error('Period To-Date Must be greater than From-Date');
-                          }
-                          // else if (
-                          //   location.state.pageMode == 'Add' &&
-                          //   (otherLocalCess == null || localCess == null)
-                          // ) {
-                          //   message.info('Please Mention Local Cess or Other Local Cess !');
-                          // }
-                        }
-                      }
-                    }}
-                  >
-                    <FormattedMessage id="formLanguage.button.save" />
-                  </Button>
+                            onFinish();
+                            // console.log('Called');
+                          } else {
 
-                  // <Popconfirm
-                  //   title={<FormattedMessage id="formLanguage.form.popForSave" />}
-                  //   onConfirm={() => {
-                  //                         }
-                  //   }
-                  //   onCancel={() => {
-                  //     message.error('Request Cancelled !!!');
-                  //   }}
-                  //   okText={<FormattedMessage id="formLanguage.form.yes" />}
-                  //   cancelText={<FormattedMessage id="formLanguage.form.no" />}
-                  // >
-                  // </Popconfirm>
-                )}
+                            if (
+                              (!localCess || !otherLocalCess) &&
+                              location.state.pageMode === 'Add'
+                            ) {
+                              message.error('कृपया स्‍थानिक उपकरांसह किंवा स्‍थानिक उपकरमुक्त दोघांपैकी एक भरणे आवश्यक आहे!');
+                              return;
+                            }
+                            // if (totalAreaValue < affectedAreaValue) {
+                            if (totalAreaValue >= affectedAreaValue) {
+                              console.log('error ssm 1');
+                              message.error(
+                                'Affected Area should be Less that or Equal to Total Area1',
+                              );
+                            } else if (
+                              new Date(periodFromDateForValid) > new Date(periodToDateForValid) ||
+                              new Date(periodToDateForValid) < new Date(periodFromDateForValid)
+                            ) {
+                              message.error('Period To-Date Must be greater than From-Date');
+                            } else if (radiovalue == null && location.state.pageMode == 'Add') {
+                              message.info('Please Select Khata No or Makta No as option !');
+                            }
+                            // else if (
+                            //   location.state.pageMode == 'Add' &&
+                            //   (otherLocalCess == null || localCess == null)
+                            // ) {
+                            //   message.info('Please Mention Local Cess or Other Local Cess !');
+                            // }
+                          }
+                        } else {
+                          if (saveFlag && datevalidFlag) {
+                            onFinish();
+                            // console.log('Called');
+                          } else {
+                            // if (totalAreaValue < affectedAreaValue) {
+                            if (totalAreaValue >= affectedAreaValue) {
+                              message.error(
+                                'Affected Area should be Less that or Equal to Total Area2',
+                              );
+                            } else if (
+                              new Date(periodFromDateForValid) > new Date(periodToDateForValid) ||
+                              new Date(periodToDateForValid) < new Date(periodFromDateForValid)
+                            ) {
+                              message.error('Period To-Date Must be greater than From-Date');
+                            }
+                            // else if (
+                            //   location.state.pageMode == 'Add' &&
+                            //   (otherLocalCess == null || localCess == null)
+                            // ) {
+                            //   message.info('Please Mention Local Cess or Other Local Cess !');
+                            // }
+                          }
+                        }
+                      }}
+                    >
+                      <FormattedMessage id="formLanguage.button.save" />
+                    </Button>
+
+                    // <Popconfirm
+                    //   title={<FormattedMessage id="formLanguage.form.popForSave" />}
+                    //   onConfirm={() => {
+                    //                         }
+                    //   }
+                    //   onCancel={() => {
+                    //     message.error('Request Cancelled !!!');
+                    //   }}
+                    //   okText={<FormattedMessage id="formLanguage.form.yes" />}
+                    //   cancelText={<FormattedMessage id="formLanguage.form.no" />}
+                    // >
+                    // </Popconfirm>
+                  )}
                 {(location.state?.pageMode === 'Add' || location.state?.pageMode === undefined) && (
                   <Button
                     onClick={() => {

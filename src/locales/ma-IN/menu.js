@@ -130,6 +130,7 @@ export default {
   'menu.form.Village Form 21': 'गाव नमुना २१',
   'menu.form.Table Form 14': 'गाव नमुना १४',
   'menu.form.Village Form 1 Absract': 'गाव नमुना १ गोषवारा',
+  'menu.form.Village Gram Adarsh Takta': 'ग्राम आदर्श तक्ता',
 
   'menu.form.Village Form 2': 'गाव नमुना २',
   'menu.form.Nirank Village Form': 'निरंक गाव नमुने',
@@ -137,6 +138,7 @@ export default {
 
   'menu.form.Inward / Outward': 'गाव नमुना १५',
   'menu.Reports.Inward / Outward': 'गाव नमुना १५',
+  'menu.Reports.Gram Adarsh Takta': 'ग्राम आदर्श तक्ता अहवाल',
   'menu.Reports.Form 5': 'गाव नमुना ५',
   'menu.Reports.Form 1 ODC': 'गाव नमुना १(ओ.डी.सी)',
   'menu.Reports.Form 1 ODC Difference': 'गाव नमुना १(फरक) ',
