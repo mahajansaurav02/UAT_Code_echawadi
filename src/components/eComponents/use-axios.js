@@ -172,7 +172,7 @@ const useAxios = () => {
             return;
           }
 
-          message.error(error.response?.data?.message || 'Request failed');
+          // message.error(error.response?.data?.message || 'Request failed');
 
           if (typeof errorCallback === 'function') {
             errorCallback(error.response);

@@ -1065,40 +1065,40 @@ export const layout = ({ initialState }) => {
         ],
       },
 
-      {
-        path: '/dashboard',
-        name: 'dashboard',
-        icon: <DashboardOutlined />,
-        routes: [
-          {
-            path: '/dashboard',
-            redirect: '/dashboard/analysis',
-          },
-          {
-            name: 'Collector Dashboard',
-            icon: 'smile',
-            path: '/dashboard/analysis',
-            component: './dashboard/analysis',
-          },
-          {
-            name: 'Mis',
-            icon: 'smile',
-            path: '/dashboard/collectorMis',
-            component: './dashboard/collectorMis',
-            layout: false,
-          },
-          // {
-          //   name: 'Supervisor Dashboard',
-          //   icon: 'smile',
-          //   path: '/dashboard/Supervisor-Dashboard',
-          //   component: './dashboard/Supervisor-Dashboard',
-          // },
+      // {
+      //   path: '/dashboard',
+      //   name: 'dashboard',
+      //   icon: <DashboardOutlined />,
+      //   routes: [
+      //     {
+      //       path: '/dashboard',
+      //       redirect: '/dashboard/analysis',
+      //     },
+      //     {
+      //       name: 'Collector Dashboard',
+      //       icon: 'smile',
+      //       path: '/dashboard/analysis',
+      //       component: './dashboard/analysis',
+      //     },
+      //     {
+      //       name: 'Mis',
+      //       icon: 'smile',
+      //       path: '/dashboard/collectorMis',
+      //       component: './dashboard/collectorMis',
+      //       layout: false,
+      //     },
+      //     // {
+      //     //   name: 'Supervisor Dashboard',
+      //     //   icon: 'smile',
+      //     //   path: '/dashboard/Supervisor-Dashboard',
+      //     //   component: './dashboard/Supervisor-Dashboard',
+      //     // },
 
-          {
-            component: '404',
-          },
-        ],
-      },
+      //     {
+      //       component: '404',
+      //     },
+      //   ],
+      // },
       {
         path: '/all-villages',
         redirect: '/reports/All-Village-Report',

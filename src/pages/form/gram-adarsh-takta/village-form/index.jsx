@@ -1,5 +1,3 @@
-// import ESelector from '@/components/eComponents/ESelector';
-// import { PageContainer } from '@ant-design/pro-layout';
 import {
   Button,
   Card,
@@ -30,7 +28,6 @@ import KeyPressEvents from '@/util/KeyPressEvents';
 import { InfoCircleOutlined, MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 
 import { useForm } from 'antd/es/form/Form';
-import { set, values } from 'lodash';
 
 const { Step } = Steps;
 
@@ -51,43 +48,21 @@ function GramAdarshChart() {
   const [dataSoruce, setDataSource] = useState([]);
   const [isNirank, setIsNirank] = useState(false);
   const [mahsulMagniAll, setMahsulMagniAll] = useState({
-    current: {
-      niyat: 0,
-      sankirn: 0,
-      total: 0,
-    },
-    previous: {
-      niyat: 0,
-      sankirn: 0,
-      total: 0,
-    },
+    current: { niyat: 0, sankirn: 0, total: 0 },
+    previous: { niyat: 0, sankirn: 0, total: 0 },
   });
 
   // Initialize state with matching keys
   const [itaritarmaganiData, setItaritarmaganiData] = useState({
-    current: {
-      shikshanupkar: 0,
-      rojgarhami: 0,
-    },
-    previous: {
-      shikshanupkar: 0,
-      rojgarhami: 0,
-    },
+    current: { shikshanupkar: 0, rojgarhami: 0 },
+    previous: { shikshanupkar: 0, rojgarhami: 0 },
   });
   const [wellsData, setWellsData] = useState([
-    {
-      label: 'जलसिंचन विहीरिंची संख्या',
-      inuse: '',
-      notInUse: '',
-    },
+    { label: 'जलसिंचन विहीरिंची संख्या', inuse: '', notInUse: '' },
   ]);
 
   const [akrushakData, setAkrushakData] = useState([
-    {
-      label: 'अकृषिक आकारणीची एकूण मागणी',
-      chaluVarsh: '',
-      maghilVarsh: '',
-    },
+    { label: 'अकृषिक आकारणीची एकूण मागणी', chaluVarsh: '', maghilVarsh: '' },
   ]);
 
   const [VillageCCode1, setVillageCCode1] = useState();
@@ -98,11 +73,13 @@ function GramAdarshChart() {
   const [potKharabArea, setPotKharabArea] = useState(0);
   const [mahsulMafKshetra, setMahsulMafKshetra] = useState('');
   const [akrushakArea, setAkrushakArea] = useState();
+  
   const [landTypes] = useState([
     { key: 'kharip', label: 'खरीप', payloadKey: 'kharipArea' },
     { key: 'rabbi', label: 'रबी', payloadKey: 'rabbiArea' },
     { key: 'total', label: 'एकूण', payloadKey: 'kharipRabbiTotalArea' },
   ]);
+  
   const [khsetrafalArea, setKhsetrafalArea] = useState({
     bindumalaArea: '',
     dumalaArea: '',
@@ -119,7 +96,7 @@ function GramAdarshChart() {
       { khatedarSankhya: '', kshetra: '' },
     ],
   });
-  const desgNew = localStorage.getItem('desg');
+  
   const { sendRequest } = useAxios();
   const {
     servarthId,
@@ -134,11 +111,10 @@ function GramAdarshChart() {
   const modul = useModel('details');
   const [form15] = Form.useForm();
   const [form] = useForm();
-  const [formAnimal] = Form.useForm();        // For animal form
-  const [jalsinchanForm] = Form.useForm();        // For jalsinchan sadhane form
+  const [formAnimal] = Form.useForm();        
+  const [jalsinchanForm] = Form.useForm();       
   const [cropData, setCropData] = useState([]);
-  const [resoursesForm] = Form.useForm();        // For jalsinchan sadhane form
-
+  const [resoursesForm] = Form.useForm();        
 
   let history = useHistory();
   const location = useLocation();
@@ -147,20 +123,16 @@ function GramAdarshChart() {
     '(ब) २.०२३ हेक्टरपेक्षा जास्त (म्हणजेच ५ एकरापेक्षा अधिक) जमीन धारण करणारे.',
   ];
 
-
-
   useEffect(() => {
-    console.log(modul, "modul");
     const male = parseInt(population.male) || 0;
     const female = parseInt(population.female) || 0;
     const total = male + female;
 
-    // Update both state and form value
     setPopulation((prev) => ({ ...prev, total: total.toString() }));
     form15.setFieldsValue({ totalPopulation: total });
   }, [population.male, population.female]);
-  useEffect(() => {
 
+  useEffect(() => {
     const result = villageData.filter(
       (thing, index, self) =>
         index ===
@@ -175,7 +147,6 @@ function GramAdarshChart() {
     const villageData1 = JSON.parse(localStorage.getItem('villageData1'));
     const cCode = villageData1[0]?.cCode;
     const selecterdVillage1 = villageData1[0]?.villageName;
-    console.log(cCode + ' ' + selecterdVillage1);
     setVillageCCode1(villageData1[0].cCode);
     getAllTaxCalculationBycCode(cCode);
     getForestAndGaothanKshetra(cCode);
@@ -197,22 +168,12 @@ function GramAdarshChart() {
   };
 
   const getAllTaxCalculationBycCode = async (cCode) => {
-
     sendRequest(
-      // `${URLS.BaseURL}/gramAdarshTakta/getAllTaxCalculationBycCode?ccode=272400110296420000`,
-      // console.log(codeVillage,"codeVillage1"),
       `${URLS.BaseURL}/gramAdarshTakta/getAllTaxCalculationBycCode?ccode=${cCode}`,
-
       'GET',
       null,
       (res) => {
         if (res.status == 200) {
-          // setBidumalaNiyatCurrent(res.data.bidumalaNiyatCurrent);
-          // setSankirnCurrent(res.data.sankirnCurrent);
-          // setTotalAmountCurrent(res.data.totalAmountCurrent);
-          //           setTotalAmountPrevious(res.data.totalAmountPrevious);
-          //  setSankirnPrevious(res.data.sankirnPrevious);
-          // setBidumalaNiyatPrevious(res.data.bidumalaNiyatPrevious);
           setMahsulMagniAll({
             current: {
               niyat: res.data.bidumalaNiyatCurrent || 0,
@@ -245,7 +206,6 @@ function GramAdarshChart() {
           ]);
 
           setTotalAmountPrevious(res.data.totalAmountPrevious);
-
           setIsLoading(false);
         }
       },
@@ -254,18 +214,15 @@ function GramAdarshChart() {
       },
     );
   };
+  
   const getForestAndGaothanKshetra = async (cCode) => {
-
     sendRequest(
-      // `${URLS.BaseURL}/gramAdarshTakta/getForestAndGaothanKshetra?cCode=272400110296420000`,
       `${URLS.BaseURL}/gramAdarshTakta/getForestAndGaothanKshetra?cCode=${cCode}`,
-
       'GET',
       null,
       (res) => {
         if (res.status == 200) {
           setVanJaminArea(res.data.vanJaminArea);
-
           setVillageSite(res.data.villageSite);
           setIsLoading(false);
         }
@@ -275,21 +232,19 @@ function GramAdarshChart() {
       },
     );
   };
+  
   const handleInputChange = (index, field, value) => {
     const newEntries = [...khatedarKshetra.entries];
     newEntries[index][field] = value;
     setKhatedarKshetra({ ...khatedarKshetra, entries: newEntries });
   };
+  
   const getKhatedarCountAndBelowArea = async (cCode) => {
-
     sendRequest(
-      // `${URLS.BaseURL}/gramAdarshTakta/getForestAndGaothanKshetra?cCode=272400110296420000`,
       `${URLS.BaseURL}/gramAdarshTakta/getKhatedarCountAndBelowArea?ccode=${cCode}&revenueYear=${revenueYear}`,
-
       'GET',
       null,
       (res) => {
-        console.log(res.data, 'checkkkkkk khatakshetra api data');
         if (res.status == 200) {
           setKhatedarKshetra({
             entries: [
@@ -298,7 +253,7 @@ function GramAdarshChart() {
                 kshetra: res.data.areaBelow2023.toString(),
               },
               {
-                khatedarSankhya: res.data.khataCountAbove2023.toString(), // Or set another value if needed
+                khatedarSankhya: res.data.khataCountAbove2023.toString(), 
                 kshetra: res.data.areaAbove2023.toString(),
               },
             ],
@@ -313,27 +268,18 @@ function GramAdarshChart() {
   };
 
   const getAkrushakAndPothkhrabAreaByccode = async (cCode) => {
-
     sendRequest(
-      // `${URLS.BaseURL}/gramAdarshTakta/getAllTaxCalculationBycCode?ccode=272400110296420000`,
-      // console.log(codeVillage,"codeVillage1"),
       `${URLS.BaseURL}/gramAdarshTakta/getAkrushakAndPothkhrabAreaByccode?ccode=${cCode}`,
-
       'GET',
       null,
       (res) => {
         if (res.status == 200) {
-          console.log(
-            res.data.potKharabArea,
-            'res.data.potKharabArea',
-          );
           setAkrushakArea(res.data.akrushakArea);
           setPotKharabArea(res.data.potKharabArea);
           setIsLoading(false);
           form.setFieldsValue({
             potKharabKshetra: res.data.potKharabArea,
           });
-          console.log(potKharabArea, 'potKharabArea');
         }
       },
       (err) => {
@@ -345,7 +291,6 @@ function GramAdarshChart() {
   const getMahsulMafKshetra = (cCode) => {
     sendRequest(
       `${URLS.BaseURL}/gramAdarshTakta/getMahasulMafOrKamakariJaminiData?cCode=${cCode}`,
-
       'GET',
       null,
       (res) => {
@@ -360,10 +305,8 @@ function GramAdarshChart() {
   };
 
   const getJalSInchanWellData = async (cCode) => {
-
     sendRequest(
       `${URLS.BaseURL}/gramAdarshTakta/getJalsinchanWellCountByccode?cCode=${cCode}`,
-
       'GET',
       null,
       (res) => {
@@ -375,14 +318,9 @@ function GramAdarshChart() {
               notInUse: res.data.notInUsedWell,
             },
           ]);
-          //  setMahsulMafKshetra(res.data.kamAkariArea)
         }
       },
       (err) => {
-        console.log(
-          err,
-          'Error in /getJalsinchanWellCountByccode?cCode',
-        );
         setIsLoading(false);
       },
     );
@@ -391,17 +329,20 @@ function GramAdarshChart() {
   const getBindumalaAndDumalaAreas = async (cCode) => {
     sendRequest(
       `${URLS.BaseURL}/gramAdarshTakta/getBindumalaAndDumalaAreas?ccode=${cCode}`,
-
       'GET',
       null,
       (res) => {
         if (res.status == 200) {
+          // Calculate total area dynamically just to be safe
+          const bindumala = Number(res.data.bindumalaArea) || 0;
+          const dumala = Number(res.data.dumalaArea) || 0;
+          
           setKhsetrafalArea({
             bindumalaArea: res.data.bindumalaArea,
             dumalaArea: res.data.dumalaArea,
-            totalArea: res.data.totalArea,
+            // totalArea is now the sum of bindumala and dumala
+            totalArea: bindumala + dumala, 
           });
-          //  setMahsulMafKshetra(res.data.kamAkariArea)
         }
       },
       (err) => {
@@ -409,18 +350,16 @@ function GramAdarshChart() {
       },
     );
   };
+  
   const getKuranandBagayatAreas = async (cCode) => {
     sendRequest(
       `${URLS.BaseURL}/gramAdarshTakta/getKuranAndBagayatAreaByccode?cCode=${cCode}`,
-
       'GET',
       null,
       (res) => {
         if (res.status == 200) {
           setKuranArea(res.data.kuran);
           setBagayatArea(res.data.sumOfBgayatArea);
-          console.log(res.data, 'res.data.kuran_bagayat');
-          //  setMahsulMafKshetra(res.data.kamAkariArea)
         }
       },
       (err) => {
@@ -428,11 +367,8 @@ function GramAdarshChart() {
       },
     );
   };
-  useEffect(() => {
-    console.log('Updated potKharabArea:', potKharabArea);
-  }, [potKharabArea]);
+
   const nextStep = () => {
-    // Validate current step before proceeding
     form15
       .validateFields()
       .then(() => {
@@ -446,9 +382,9 @@ function GramAdarshChart() {
   const prevStep = () => {
     setCurrentStep(currentStep - 1);
   };
+  
   const crops = ['भात', 'खरीप ज्वारी', 'रबी ज्वारी', 'गहू', 'भुईमूग', 'ऊस', 'कडधान्य', 'इतर पिके'];
 
-  // Initialize default values for all crops
   const initialCropValues = crops.map(() => ({
         jalashay: { hectare: 0 },
         koradahu: { hectare: 0 },
@@ -456,15 +392,11 @@ function GramAdarshChart() {
         total: { hectare: 0 }
       }));
 
-  // const [cropForm] = Form.useForm();
-
-  // Data source for the table
   const dataSource = crops.map((crop, index) => ({
     key: index,
     crop
   }));
 
-  // Table columns configuration
   const columns = [
     {
       title: 'पिकाचे नाव',
@@ -530,7 +462,6 @@ function GramAdarshChart() {
     },
   ];
 
-  // Calculate total automatically
   useEffect(() => {
     setCropData(initialCropValues);
   }, []);
@@ -562,6 +493,7 @@ function GramAdarshChart() {
     };
     setAkrushakData(newData);
   };
+  
   const akrushakcolumns = [
     {
       title: 'अकृषिक आकारणीची एकूण मागणी',
@@ -593,6 +525,7 @@ function GramAdarshChart() {
       ),
     },
   ];
+  
   const kshetrafalcolumns = [
     {
       title: 'एकूण क्षेत्रफळ',
@@ -628,16 +561,28 @@ function GramAdarshChart() {
       render: () => (
         <Input
           value={khsetrafalArea.totalArea}
-          onChange={(e) => handlekshetrafalInputChange('totalArea', e.target.value)}
+          readOnly // <-- Made Read-Only
+          style={{ background: '#f5f5f5' }} // <-- Grey background to show it's disabled
         />
       ),
     },
   ];
+  
   const handlekshetrafalInputChange = (fieldName, value) => {
-    setKhsetrafalArea((prev) => ({
-      ...prev,
-      [fieldName]: value,
-    }));
+    setKhsetrafalArea((prev) => {
+      const updatedData = {
+        ...prev,
+        [fieldName]: value,
+      };
+
+      // Automatically calculate totalArea when bindumala or dumala changes
+      const bindumala = Number(updatedData.bindumalaArea) || 0;
+      const dumala = Number(updatedData.dumalaArea) || 0;
+      
+      updatedData.totalArea = bindumala + dumala;
+
+      return updatedData;
+    });
   };
 
   const akrushakdataSource = [
@@ -646,8 +591,6 @@ function GramAdarshChart() {
       label: '',
     },
   ];
-
-  // --------------------------------------
 
   const data = [
     { key: '1', name: '१. कालवे' },
@@ -692,8 +635,7 @@ function GramAdarshChart() {
   ];
 
   useEffect(() => {
-    const initialValues = {
-    };
+    const initialValues = {};
     initialValues.animalWithHorn = 0;
     initialValues.animalWithoutHorn = 0;
     const setDefaults = (items) => {
@@ -813,8 +755,6 @@ function GramAdarshChart() {
     },
   ];
 
-
-  // Set initial values when data is available
   useEffect(() => {
     const initialValues = {};
     waterSypplytype.forEach(type => {
@@ -829,13 +769,11 @@ function GramAdarshChart() {
     resoursesForm.setFieldsValue(initialValues);
   }, []);
 
-
-
-
   const waterSypplytype = [
     { key: '1', supply: 'पिण्यासाठी' },
     { key: '2', supply: 'शेतीसाठी' },
   ];
+  
   const waterSupplyresourses = [
     {
       title: 'पुरवठा प्रकार',
@@ -902,8 +840,6 @@ function GramAdarshChart() {
     form.setFieldsValue(initialValues);
   }, [form]);
 
-  // --------------------------------------
-
   const animalColumns = [
     {
       title: 'गुरांची आणि पशू संख्या',
@@ -915,7 +851,7 @@ function GramAdarshChart() {
       key: 'animalWithHorn',
       render: (_, record, index) => (
         <Form.Item
-          name={`animalWithHorn`} // Changed to direct field name
+          name={`animalWithHorn`}
           rules={[{ required: true, message: 'शिंग असलेली संख्या द्या' }]}
           noStyle
         >
@@ -928,7 +864,7 @@ function GramAdarshChart() {
       key: 'animalWithoutHorn',
       render: (_, record, index) => (
         <Form.Item
-          name={`animalWithoutHorn`} // Changed to direct field name
+          name={`animalWithoutHorn`}
           rules={[{ required: true, message: 'शिंग नसलेली संख्या द्या' }]}
           noStyle
         >
@@ -938,25 +874,20 @@ function GramAdarshChart() {
     },
   ];
 
-  // Simplified data source
   const animaldataSource = [
     {
       key: '1',
       label: 'एकूण प्राणी',
     },
   ];
+  
   const irrigatedwellsSource = [
     {
       key: '1',
       label: '',
     },
   ];
-  // const animaldataSource = [
-  //   {
-  //     key: '1',
-  //     label: '',
-  //   },
-  // ];
+
   const handleInputWellDataChange = (index, field, value) => {
     const newData = [...wellsData];
     newData[index] = {
@@ -1002,7 +933,6 @@ function GramAdarshChart() {
     setIsLoading(true);
 
     try {
-      // First validate all fields
       await form15.validateFields();
       await form.validateFields();
       await resoursesForm.validateFields();
@@ -1012,9 +942,18 @@ function GramAdarshChart() {
       const animalValues = formAnimal.getFieldsValue(true);
       const jalsinchantypesValues = jalsinchanForm.getFieldsValue(true);
       const resoursesValues = resoursesForm.getFieldsValue(true);
-      console.log('resoursesValues:', resoursesValues);
 
-      // Process water supply resources data
+      // --- NEW CODE: Extract Wada Information ---
+      const rawVadyanchiList = Values.vadyanchiList || [];
+      
+      const wadaInformationList = rawVadyanchiList
+        .filter(item => item && item.nave && item.loksankhya) // Ensure only filled rows are sent
+        .map((item) => ({
+          wadaName: item.nave,
+          wadaPopulation: parseInt(item.loksankhya, 10) || 0,
+        }));
+      // ------------------------------------------
+
       const waterSupplyResources = waterSypplytype.map(type => {
         const typeData = resoursesValues[type.key] || {};
         return {
@@ -1027,27 +966,15 @@ function GramAdarshChart() {
         };
       });
 
-      console.log('Processed water supply resources:', waterSupplyResources);
       const dynamicLandPayload = {};
       landTypes.forEach((item) => {
         dynamicLandPayload[item.payloadKey] = parseFloat(Values[`land_${item.key}`]) || 0;
       });
 
-
-
-
-
-      // crop
-
-      // Crop inputs and totals are kept together in state so submit always uses
-      // the same values currently shown in the table.
       const cropValues = cropData;
-      console.log('Form values:', formValues);
 
-      // Map to required payload structure
       const cropAreas = crops.map((crop, index) => {
         const cropData = cropValues[index] || {};
-        console.log(cropData, "cropdata____")
         return {
           cropName: crop,
           irrigationArea: Number(cropData?.jalashay?.hectare) || 0,
@@ -1057,21 +984,10 @@ function GramAdarshChart() {
         };
       });
 
-      console.log('Processed crop areas:', cropAreas);
-
       const villageDataCode = JSON.parse(localStorage.getItem('villageData1'));
 
       const vilCode = villageDataCode[0]?.cCode;
-      // const selecterdVillage1 = villageData1[0]?.villageName;
 
-
-
-
-
-
-
-
-      console.log(cropAreas, "checkkkk cropAreas")
       const payload = {
         ...dynamicLandPayload,
         districtCode: parseInt(districtCode),
@@ -1080,7 +996,7 @@ function GramAdarshChart() {
         revenueYear: revenueYear, 
         villageTotalArea: parseFloat(formValues.area) || 0,
         villagePopulation: parseInt(population.total) || 0,
-        malePopulation: parseInt(population.male), // Add these fields to your form if needed
+        malePopulation: parseInt(population.male),
         femalePopulation: parseInt(population.female),
         otherPopulation: 0,
         KhataCountAbove2023: parseInt(khatedarKshetra.entries[1]?.khatedarSankhya) || 0,
@@ -1092,16 +1008,13 @@ function GramAdarshChart() {
         bindumalaArea: parseFloat(khsetrafalArea.bindumalaArea) || 0,
         dumalaArea: parseFloat(khsetrafalArea.dumalaArea) || 0,
         bindumalaDumalaTotalArea: parseFloat(khsetrafalArea.totalArea) || 0,
-        //  kharipArea: parseFloat(formValues.land_kharip) || 0,
-        // rabbiArea: parseFloat(formValues.land_rabbi) || 0,
-        // kharipRabbiTotalArea: parseFloat(formValues.land_total) || 0,
         akrushik: parseFloat(akrushakArea) || 0,
         govPadikLandArea: parseFloat(formValues.sarkariPaditKshetra) || 0,
         padikLandArea: parseFloat(formValues.padikKshetra) || 0,
         potkharabaArea: parseFloat(potKharabArea) || 0,
         gavthanArea: parseFloat(villageSite) || 0,
         forestLandArea: parseFloat(vanJaminArea) || 0,
-        kuranArea: parseFloat(kuranArea) || 0, // Add to form if needed
+        kuranArea: parseFloat(kuranArea) || 0,
         plargroundArea: parseFloat(formValues.playgroundArea) || 0,
         mahsulmafOrKamakariLandArea: parseFloat(mahsulMafKshetra) || 0,
         areaUnderEncroachment: parseFloat(formValues.encroachmentArea) || 0,
@@ -1129,38 +1042,24 @@ function GramAdarshChart() {
         irrWellOilEnginArea: parseInt(jalsinchantypesValues['3b']?.hectare) || 0,
         irrWellElectricMotarArea: parseInt(jalsinchantypesValues['3c']?.hectare) || 0,
         irrUgharanArea: parseInt(jalsinchantypesValues['3d']?.hectare) || 0,
-
         irrWellPumpSanchArea: parseInt(jalsinchantypesValues['3e']?.hectare) || 0,
         irrWellArea: parseInt(jalsinchantypesValues[3]?.hectare) || 0,
         irrBudkiArea: parseInt(jalsinchantypesValues[4]?.hectare) || 0,
         otherIrrigation: parseInt(jalsinchantypesValues[5]?.hectare) || 0,
-
-        // count
         irrKalwaCount: jalsinchantypesValues[1]?.number || 0,
         irrBandhCount: parseInt(jalsinchantypesValues[2]?.number) || 0,
         irrWellMotaCount: parseInt(jalsinchantypesValues['3a']?.number) || 0,
         irrWellOilEnginCount: parseInt(jalsinchantypesValues['3b']?.number) || 0,
         irrWellElectricMotarCount: parseInt(jalsinchantypesValues['3c']?.number) || 0,
         irrUgharanCount: parseInt(jalsinchantypesValues['3d']?.number) || 0,
-
         irrWellPumpSanchCount: parseInt(jalsinchantypesValues['3e']?.number) || 0,
         irrWellCount: parseInt(jalsinchantypesValues[3]?.number) || 0,
         irrBudkiCount: parseInt(jalsinchantypesValues[4]?.number) || 0,
         other_irrigation_count: parseInt(jalsinchantypesValues[5]?.number) || 0,
-
-        //   "irrKalwaCount": 3,
-        // "irrBandhCount": 2,
-        // "irrWellMotaCount": 4,
-        // "irrWellOilEnginCount": 5,
-        // "irrWellElectricMotarCount": 6,
-        // "irrWellPumpSanchCount": 3,
-        // "irrWellCount": 18,
-        // "irrBudkiCount": 7,
-        // "irrUgharanCount": 2,
         bagayatArea: parseFloat(bagayatArea) || 0,
         animalWithHorn: animalValues.animalWithHorn || 0,
         animalWithoutHorn: animalValues.animalWithoutHorn || 0,
-        gramPanchayatOrGroupGramGramPanchayat: parseInt(formValues.grampanchayat) || 0,
+        gramPanchayatOrGroupGramPanchayat: parseInt(formValues.grampanchayat) || 0,
         judiciary: parseInt(formValues.nyaypanchyayct) || 0,
         panchayatCommittee: parseInt(formValues.panchayatSamiti) || 0,
         nearestPoliceStation: parseInt(formValues.policeStation) || 0,
@@ -1169,13 +1068,13 @@ function GramAdarshChart() {
         secondarySchool: parseInt(formValues.secondarySchool) || 0,
         college: parseInt(formValues.colleges) || 0,
         publicHospital: parseInt(formValues.hospitals) || 0,
-        transport: parseInt(formValues.transportations) || 0,
+        transport: formValues.transportations,
         coOrganization: parseInt(formValues.GovOrg) || 0,
         coOperativeFactories: parseInt(formValues.CooperativeFactories) || 0,
-        library: 0, // Add to form if needed
-        nearestRailwayStation: 0, // Add to form if needed
-        railwayStationDistanceFromVillage: formValues.NearestRailwayStationandDistance, // Add to form if needed
-        chawadi: 0, // Add to form if needed
+        library: 0, 
+        nearestRailwayStation: 0, 
+        railwayStationDistanceFromVillage: formValues.NearestRailwayStationandDistance, 
+        chawadi: 0, 
         rashanShopCount: parseInt(formValues.rashanshop) || 0,
         sarpanchName: formValues.sarpanch || '',
         policePatilName: formValues.PolicePatil || '',
@@ -1183,36 +1082,22 @@ function GramAdarshChart() {
         kotwalName: formValues.kotval || '',
         cropAreas: cropAreas,
         total_eseva_kendra: parseInt(formValues.eSevakendraNos) || 0,
-        //         1
-        // : 
-        // kalvaNo
-        // : 
-        // 5
-        // riverNo
-        // : 
-        // 5
-        // talaavNo
-        // : 
-        // 5
-        // tubewellsNo
-        // : 
-        // 5
-        // wellsNo
-        // : 
-        // 5
-        panipuravathaDrinkingWellCount: resoursesValues[1].wellsNo,
-        panipuravathaDrinkingRiverCount: resoursesValues[1].riverNo,
-        panipuravathaDrinkingVindhanVihirCount: resoursesValues[1].tubewellsNo,
-        panipuravathaDrinkingKalwaCount: resoursesValues[1].kalvaNo,
-        panipuravathaDrinkingTalawCount: resoursesValues[1].talaavNo,
-        panipuravathaAgriWellCount: resoursesValues[2].wellsNo,
-        panipuravathaAgriRiverCount: resoursesValues[2].riverNo,
-        panipuravathaAgriVindhanVihirCount: resoursesValues[2].tubewellsNo,
-        panipuravathaAgriKalwaCount: resoursesValues[2].kalvaNo,
-        panipuravathaAgriTalawCount: resoursesValues[2].talaavNo,
+        panipuravathaDrinkingWellCount: resoursesValues[1]?.wellsNo || 0,
+        panipuravathaDrinkingRiverCount: resoursesValues[1]?.riverNo || 0,
+        panipuravathaDrinkingVindhanVihirCount: resoursesValues[1]?.tubewellsNo || 0,
+        panipuravathaDrinkingKalwaCount: resoursesValues[1]?.kalvaNo || 0,
+        panipuravathaDrinkingTalawCount: resoursesValues[1]?.talaavNo || 0,
+        panipuravathaAgriWellCount: resoursesValues[2]?.wellsNo || 0,
+        panipuravathaAgriRiverCount: resoursesValues[2]?.riverNo || 0,
+        panipuravathaAgriVindhanVihirCount: resoursesValues[2]?.tubewellsNo || 0,
+        panipuravathaAgriKalwaCount: resoursesValues[2]?.kalvaNo || 0,
+        panipuravathaAgriTalawCount: resoursesValues[2]?.talaavNo || 0,
+        
+        // --- NEW PAYLOAD ADDITION ---
+        wadaInformationList: wadaInformationList 
+        // ----------------------------
       };
 
-      // Submit to API
       const response = await sendRequest(
         `${URLS.BaseURL}/gramAdarshTakta/saveGramAdarshTaktaData`,
         'POST',
@@ -1220,7 +1105,6 @@ function GramAdarshChart() {
         (res) => {
           message.success('Form submitted successfully!');
           setIsLoading(false);
-
           form15.resetFields();
           resoursesForm.resetFields();
           jalsinchanForm.resetFields();
@@ -1239,7 +1123,6 @@ function GramAdarshChart() {
       console.error('Validation or submission error:', error);
       setIsLoading(false);
 
-      // Only show validation error message if it's a validation error
       if (error.errorFields) {
         message.error('कृपया सर्व फील्ड्स भरा.');
       } else {
@@ -1270,10 +1153,6 @@ function GramAdarshChart() {
 
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
-                // rules={[
-                //   { required: true, message: 'Playground Area is Required' },
-                //   { max: 12, message: 'Playground Area should be upto 12 Characters' },
-                // ]}
                 name={'playgroundArea'}
                 label={<FormattedMessage id="gramAdarshTakta.playground" />}
               >
@@ -1283,10 +1162,6 @@ function GramAdarshChart() {
             <Col xl={1} lg={1} md={1} sm={1} xs={1}></Col>
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
-                // rules={[
-                //   { required: true, message: 'Encroachment Area is Required' },
-                //   { max: 12, message: 'Encroachment Area should be upto 12 Characters' },
-                // ]}
                 name={'encroachmentArea'}
                 label={<FormattedMessage id="gramAdarshTakta.encroachment" />}
               >
@@ -1334,15 +1209,8 @@ function GramAdarshChart() {
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
                 rules={[
-                  {
-                    required: true,
-                    message: 'Area of ​​land under non-agricultural use is Required',
-                  },
-                  {
-                    max: 12,
-                    message:
-                      'Area of ​​land under non-agricultural use should be upto 12 Characters',
-                  },
+                  { required: true, message: 'Area of ​​land under non-agricultural use is Required' },
+                  { max: 12, message: 'Area of ​​land under non-agricultural use should be upto 12 Characters' },
                 ]}
                 label={<FormattedMessage id="gramAdarshTakta.AkrushikJaminKshetra" />}
               >
@@ -1453,7 +1321,6 @@ function GramAdarshChart() {
               </Form.Item>
             </Col>
           </Row>
-          {/* kshetrafal */}
           <Form
             form={form}
             name="akrushak_jamin_mahsul"
@@ -1477,8 +1344,6 @@ function GramAdarshChart() {
                     id="gramAdarshTakta.KhatedarSankhyaAndKshetra"
                   />
                 </h3>
-                {/* (अ) २.०२३ हेक्टरपेक्षा कमी ( म्हणजेच ५ एकरांपेक्षा कमी) जमीन धारण करणारे.
-(ब) २.०२३ हेक्टरपेक्षा जास्त (म्हणजेच ५ एकरापेक्षा अधिक) जमीन धारण करणारे. */}
               </Row>
               <Row gutter={16}>
                 <Col span={10}>
@@ -1497,7 +1362,6 @@ function GramAdarshChart() {
                   <Col span={10}>{label}</Col>
                   <Col span={4}>
                     <Form.Item
-                      // label={index === 0 ? "Khatedar Sankhya" : ""}
                       rules={[
                         { required: true, message: 'Khatedar Sankhya is required' },
                         { max: 12, message: 'Max 12 characters' },
@@ -1515,7 +1379,6 @@ function GramAdarshChart() {
                   <Col xl={1} lg={1} md={1} sm={1} xs={1}></Col>
                   <Col style={{ paddingLeft: '10' }} span={6}>
                     <Form.Item
-                      // label={index === 0 ? "Kshetra" : ""}
                       rules={[{ required: true, message: 'Kshetra is required' }]}
                     >
                       <Input
@@ -1529,7 +1392,19 @@ function GramAdarshChart() {
             </Form>
           </Row>
 
-          <Form form={form} name="land_form_table" autoComplete="off">
+          <Form 
+            form={form} 
+            name="land_form_table" 
+            autoComplete="off"
+            onValuesChange={(changedValues, allValues) => {
+              // If kharip or rabbi changes, recalculate the total
+              if (changedValues.land_kharip !== undefined || changedValues.land_rabbi !== undefined) {
+                const kharip = Number(allValues.land_kharip) || 0;
+                const rabbi = Number(allValues.land_rabbi) || 0;
+                form.setFieldsValue({ land_total: kharip + rabbi });
+              }
+            }}
+          >
             <h3 style={{ textAlign: 'center', fontWeight: 'bold' }}>लागवडयोग्य जमिनीचे क्षेत्र </h3>
 
             <Row gutter={16} style={{ fontWeight: 'bold', marginBottom: 2 }}>
@@ -1545,14 +1420,24 @@ function GramAdarshChart() {
                 <Col span={8}>
                   <Form.Item
                     name={`land_${item.key}`}
-                    rules={[
-                      {
-                        required: true,
-                        message: `${item.label} क्षेत्र आवश्यक आहे`,
-                      },
-                    ]}
+                    rules={
+                      item.key !== 'total'
+                        ? [
+                            {
+                              required: true,
+                              message: `${item.label} क्षेत्र आवश्यक आहे`,
+                            },
+                          ]
+                        : [] // No validation rules for the total field
+                    }
                   >
-                    <InputNumber min={0} style={{ width: '100%' }} placeholder="हेक्टर" />
+                    <InputNumber 
+                      min={0} 
+                      style={{ width: '100%' }} 
+                      placeholder="हेक्टर" 
+                      readOnly={item.key === 'total'} // Make total read-only
+                      className={item.key === 'total' ? 'ant-input-number-disabled' : ''} 
+                    />
                   </Form.Item>
                 </Col>
               </Row>
@@ -1561,8 +1446,6 @@ function GramAdarshChart() {
           <h3 style={{ textAlign: 'center', fontWeight: 'bold', marginBottom: 8 }}>
             जलसिंचनाची साधने व क्षेत्रफळ (Water Irrigation Resources and Area)
           </h3>
-          {/* <Title level={4} style={{ textAlign: 'center', marginBottom: '20px' }}>
-      </Title> */}
           <Form form={jalsinchanForm} name="water_resources_table" autoComplete="off">
             <Table
               columns={waterResoursescolumns}
@@ -1641,10 +1524,7 @@ function GramAdarshChart() {
       title: '',
       content: (
         <>
-          {/* <h4> लोकसंख्या </h4> */}
-
           <Row gutter={[16, 16]}>
-            {/* Male Population */}
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
                 name="malePopulation"
@@ -1663,7 +1543,6 @@ function GramAdarshChart() {
               </Form.Item>
             </Col>
 
-            {/* Female Population */}
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
                 name="femalePopulation"
@@ -1682,7 +1561,6 @@ function GramAdarshChart() {
               </Form.Item>
             </Col>
 
-            {/* Total Population */}
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item name="totalPopulation" label="एकूण लोकसंख्या">
                 <Input
@@ -1741,10 +1619,12 @@ function GramAdarshChart() {
               size="small"
             />
           </Form>
+          
+          {/* UPDATED VADYANCHI LIST SECTION */}
           <Form
             form={form}
             name="dynamic_vasti_form"
-            initialValues={{ vadyanchiList: [{}] }}
+            initialValues={{ vadyanchiList: [{}] }} // Starts with 1 row
             autoComplete="off"
           >
             <h3 style={{ textAlign: 'center', fontWeight: 'bold', marginBottom: 16 }}>
@@ -1771,7 +1651,10 @@ function GramAdarshChart() {
                           name={[name, 'loksankhya']}
                           rules={[{ required: true, message: 'लोकसंख्या आवश्यक आहे' }]}
                         >
-                          <Input placeholder="लोकसंख्या" />
+                          <Input 
+                            placeholder="लोकसंख्या" 
+                            onKeyPress={KeyPressEvents.isInputNumber} 
+                          />
                         </Form.Item>
                       </Col>
                       <Col span={4}>
@@ -1865,8 +1748,6 @@ function GramAdarshChart() {
       title: '',
       content: (
         <div>
-          {/* sankhya */}
-
           <h2 style={{ fontWeight: 'bold', color: 'blue' }}>सार्वजनिक आणि सहकारी संस्था : </h2>
           <br />
           <Row>
@@ -1913,10 +1794,7 @@ function GramAdarshChart() {
               <Form.Item
                 rules={[
                   { required: true, message: 'No of Government Organizations is Required' },
-                  {
-                    max: 12,
-                    message: 'No of Government Organizations should be upto 12 Characters',
-                  },
+                  { max: 12, message: 'No of Government Organizations should be upto 12 Characters' },
                 ]}
                 name={'GovOrg'}
                 label={<FormattedMessage id="gramAdarshTakta.GovOrg" />}
@@ -2020,29 +1898,23 @@ function GramAdarshChart() {
               </Form.Item>
             </Col>
             <Col xl={1} lg={1} md={1} sm={1} xs={1}></Col>
-            <Col xl={4} lg={4} md={4} sm={8} xs={8}>
+           <Col xl={4} lg={4} md={4} sm={8} xs={8}>
               <Form.Item
                 rules={[
-                  { required: true, message: 'No of Transportations is Required' },
-                  { max: 12, message: 'No of Transportations should be upto 12 Characters' },
+                  { required: true, message: 'Transportations is Required' },
+                  // Removed the max 12 characters rule to remove the limit
                 ]}
                 name={'transportations'}
                 label={<FormattedMessage id="gramAdarshTakta.transportations" />}
               >
-                <Input maxLength={12} onKeyPress={KeyPressEvents.isInputVarchar} />
+                <Input 
+                  // Removed maxLength={12} to allow unlimited typing
+                  onKeyPress={KeyPressEvents.isInputChar} 
+                  // (If you want them to literally type ANY character including numbers/symbols, 
+                  // you can completely remove the onKeyPress prop entirely).
+                />
               </Form.Item>
             </Col>
-            {/* <Col xl={4} lg={4} md={4} sm={8} xs={8}>
-              <Form.Item label="गावातील पिके घेण्यात येणार हंगाम">
-                <Select placeholder="हंगाम निवडा">
-                  <Select.Option value="flow-smooth">खरीप</Select.Option>
-                  <Select.Option value="flow-polyline">रब्बी</Select.Option>
-                  <Select.Option value="flow-polyline-round">उन्हाळी</Select.Option>
-                  <Select.Option value="flow-polyline-round">संपूर्ण</Select.Option>
-                </Select>
-              </Form.Item>
-              
-            </Col> */}
             <Col xl={1} lg={1} md={1} sm={1} xs={1}></Col>
 
             <Col xl={4} lg={4} md={4} sm={8} xs={8}>
@@ -2103,7 +1975,6 @@ function GramAdarshChart() {
             </Col>
           </Row>
 
-          {/* ///////////////////////////////////////////////// */}
           <h3 style={{ fontWeight: 'bold', color: 'blue' }}>
             {' '}
             <FormattedMessage id="gramAdarshTakta.VillageOfficersName" />
@@ -2169,7 +2040,7 @@ function GramAdarshChart() {
           <Col xl={8} lg={8} md={8} sm={24} xs={24}></Col>
         </Row>
         <VillageSelector
-          pageType="withoutYear"
+          pageType="withYear"
           setCodeVillage={setCodeVillage}
           setTextForVillage={setTextForVillage}
           onVillageChange={setVillage}

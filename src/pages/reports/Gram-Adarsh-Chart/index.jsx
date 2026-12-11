@@ -11,36 +11,36 @@ import ReactHtmlTableToExcel from 'react-html-table-to-excel';
 
 /* ------------------------------------------------------------------ */
 /*  Report layout                                                      */
-/*  Grid = [क्र.] [तपशील] + D data columns. Matrix `head` length must  */
-/*  divide D (1, 2 or 4).                                              */
 /* ------------------------------------------------------------------ */
 const D = 4;
 
 const fm = (id) => <FormattedMessage id={`gramAdarshTakta.${id}`} />;
 
 const SECTIONS = [
-  { kind: 'row', no: '1', label: 'वर्ष', field: 'revenueYear' },
-  { kind: 'row', no: '2', label: 'क्षेत्र (चौ. कि. मी. मध्ये)', field: 'villageTotalArea' },
-  { kind: 'row', no: '3', label: 'लोकसंख्या', field: 'villagePopulation' },
+  { kind: 'row', no: '1', label: 'वर्ष', field: 'revenueYear', isArea: false },
+  { kind: 'row', no: '2', label: 'क्षेत्र (चौ. कि. मी. मध्ये)', field: 'villageTotalArea', isArea: true },
+  { kind: 'row', no: '3', label: 'लोकसंख्या', field: 'villagePopulation', isArea: false },
 
   {
     kind: 'matrix',
     no: '4',
     title: 'खातेदारांची संख्या व त्यांच्या भोगवट्याखालील जमिनीचे क्षेत्र',
     head: ['संख्या', 'क्षेत्र'],
+    isArea: true, // Indicating this matrix has area values
     rows: [
       { label: '2.023 हेक्टर पेक्षा जास्त', fields: ['khataCountAbove2023', 'khatedarBhogwataAreaGrater'] },
       { label: '2.023 हेक्टर पेक्षा कमी', fields: ['khataCountBelow2023', 'khatedarBhogwataAreaLess'] },
     ],
   },
 
-  { kind: 'row', no: '5', label: 'भूमिहीन शेत मजुरांची संख्या', field: 'landlessFarmLaborers' },
-  { kind: 'row', no: '6', label: 'कारागिरांची संख्या', field: 'numberOfArtisans' },
+  { kind: 'row', no: '5', label: 'भूमिहीन शेत मजुरांची संख्या', field: 'landlessFarmLaborers', isArea: false },
+  { kind: 'row', no: '6', label: 'कारागिरांची संख्या', field: 'numberOfArtisans', isArea: false },
 
   {
     kind: 'group',
     no: '7',
     label: 'एकूण क्षेत्रफळ',
+    isArea: true,
     items: [
       { label: 'बिंदुमाला', field: 'bindumalaArea' },
       { label: 'दुमाला', field: 'dumalaArea' },
@@ -51,6 +51,7 @@ const SECTIONS = [
     kind: 'group',
     no: '8',
     label: 'लागवडयोग्य जमिनीचे क्षेत्र',
+    isArea: true,
     items: [
       { label: 'खरीप', field: 'kharipArea' },
       { label: 'रब्बी', field: 'rabbiArea' },
@@ -58,21 +59,22 @@ const SECTIONS = [
     ],
   },
 
-  { kind: 'row', no: '9', label: 'अकृषिक वापराखालील जमिनीचे क्षेत्र', field: 'akrushik' },
-  { kind: 'row', no: '10', label: 'सरकारी पडीत जमिनीचे क्षेत्र', field: 'govPadikLandArea' },
-  { kind: 'row', no: '11', label: 'पडीक जमिनीचे क्षेत्र', field: 'padikLandArea' },
-  { kind: 'row', no: '12', label: 'पोट खराब जमिनीचे क्षेत्र', field: 'potkharabaArea' },
-  { kind: 'row', no: '13', label: 'गावठाणाचे क्षेत्र', field: 'gavthanArea' },
-  { kind: 'row', no: '14', label: 'वन जमिनीचे क्षेत्र', field: 'forestLandArea' },
-  { kind: 'row', no: '15', label: 'कुरणाचे क्षेत्र', field: 'kuranArea' },
-  { kind: 'row', no: '16', label: 'क्रीडांगणाखालील क्षेत्र', field: 'plargroundArea' },
+  { kind: 'row', no: '9', label: 'अकृषिक वापराखालील जमिनीचे क्षेत्र', field: 'akrushik', isArea: true },
+  { kind: 'row', no: '10', label: 'सरकारी पडीत जमिनीचे क्षेत्र', field: 'govPadikLandArea', isArea: true },
+  { kind: 'row', no: '11', label: 'पडीक जमिनीचे क्षेत्र', field: 'padikLandArea', isArea: true },
+  { kind: 'row', no: '12', label: 'पोट खराब जमिनीचे क्षेत्र', field: 'potkharabaArea', isArea: true },
+  { kind: 'row', no: '13', label: 'गावठाणाचे क्षेत्र', field: 'gavthanArea', isArea: true },
+  { kind: 'row', no: '14', label: 'वन जमिनीचे क्षेत्र', field: 'forestLandArea', isArea: true },
+  { kind: 'row', no: '15', label: 'कुरणाचे क्षेत्र', field: 'kuranArea', isArea: true },
+  { kind: 'row', no: '16', label: 'क्रीडांगणाखालील क्षेत्र', field: 'plargroundArea', isArea: true },
   {
     kind: 'row',
     no: '17',
     label: 'महसुलमाफ किंवा विशेषरित्या कमआकारी जमिनीचे क्षेत्र',
     field: 'mahsulmafOrKamakariLandArea',
+    isArea: true,
   },
-  { kind: 'row', no: '18', label: fm('encroachment'), field: 'areaUnderEncroachment' },
+  { kind: 'row', no: '18', label: fm('encroachment'), field: 'areaUnderEncroachment', isArea: true },
 
   {
     kind: 'matrix',
@@ -82,6 +84,7 @@ const SECTIONS = [
     labelHead: 'पिकाचे नाव',
     head: ['बागायती (क्षेत्र)', 'कोरडवाहू (क्षेत्र)', 'इतर (क्षेत्र)', 'एकूण (क्षेत्र)'],
     zero: true,
+    isArea: true, // All cells in this matrix are areas
     rows: (d) =>
       (d.cropAreas || []).map((c, i) => ({
         no: i + 1,
@@ -118,17 +121,35 @@ const SECTIONS = [
     title: fm('etarMahsulMagani'),
     labelHead: 'उपकर / योजना',
     head: ['चालू वर्ष', 'मागील वर्ष'],
-    rows: [
-      { no: 'अ', label: 'शिक्षण उपकर', fields: ['educationalCessCurrent', 'educationalCessPrevious'] },
-      {
-        no: 'ब',
-        label: 'रोजगार हमी',
-        fields: ['employeeGuaranteeSchemeCurrent', 'employeeGuaranteeSchemePrevious'],
-      },
-    ],
+    // Changed to a function to calculate the total row dynamically
+    rows: (d) => {
+      const currentShikshan = Number(d.educationalCessCurrent) || 0;
+      const currentRojgar = Number(d.employeeGuaranteeSchemeCurrent) || 0;
+      const prevShikshan = Number(d.educationalCessPrevious) || 0;
+      const prevRojgar = Number(d.employeeGuaranteeSchemePrevious) || 0;
+
+      return [
+        { 
+          no: 'अ', 
+          label: 'शिक्षण उपकर', 
+          cells: [d.educationalCessCurrent, d.educationalCessPrevious] 
+        },
+        {
+          no: 'ब',
+          label: 'रोजगार हमी',
+          cells: [d.employeeGuaranteeSchemeCurrent, d.employeeGuaranteeSchemePrevious],
+        },
+        { 
+          no: '', 
+          label: 'एकूण', 
+          cells: [currentShikshan + currentRojgar, prevShikshan + prevRojgar], 
+          total: true 
+        },
+      ];
+    },
   },
 
-  { kind: 'row', no: '23', label: fm('rainfall'), field: 'averageRainfall' },
+  { kind: 'row', no: '23', label: fm('rainfall'), field: 'averageRainfall', isArea: true }, // Treating rainfall as area for decimal formatting
 
   {
     kind: 'matrix',
@@ -159,7 +180,7 @@ const SECTIONS = [
     ],
   },
 
-  { kind: 'row', no: '26', label: fm('bagayatJaminKshetra'), field: 'bagayatArea' },
+  { kind: 'row', no: '26', label: fm('bagayatJaminKshetra'), field: 'bagayatArea', isArea: true },
 
   {
     kind: 'matrix',
@@ -168,6 +189,7 @@ const SECTIONS = [
     labelHead: 'साधनाचे नाव',
     head: ['संख्या', 'क्षेत्रफळ (हेक्टर.आर)'],
     zero: true,
+    isArea: true, // Indicates the cells in the 'क्षेत्रफळ' column should be formatted
     rows: [
       { no: '१', label: 'कालवे', fields: ['irrKalwaCount', 'irrKalwaArea'] },
       { no: '२', label: 'बांध', fields: ['irrBandhCount', 'irrBandhArea'] },
@@ -234,9 +256,22 @@ const SECTIONS = [
 const cx = (...c) => c.filter(Boolean).join(' ');
 const isEmpty = (v) => v === null || v === undefined || v === '';
 
+// Helper to format Area and Rainfall specifically
+const formatNumber = (val) => {
+  if (isEmpty(val)) return val; // Let Val component handle missing values
+  const num = Number(val);
+  if (isNaN(num)) return val;
+  // Will format 121 to "121.00" and 121.1 to "121.10"
+  return num.toFixed(2);
+};
+
 // Missing value → faint dash (or 0 where the original report showed 0)
-const Val = ({ v, zero }) =>
-  isEmpty(v) ? zero ? <>0</> : <span className={styles.empty}>—</span> : <>{v}</>;
+const Val = ({ v, zero, isArea }) => {
+  if (isEmpty(v)) {
+    return zero ? <>0.00</> : <span className={styles.empty}>—</span>;
+  }
+  return <>{isArea ? formatNumber(v) : v}</>;
+};
 
 const Band = ({ no, title }) => (
   <tr className={styles.band}>
@@ -256,7 +291,7 @@ const renderSection = (s, d, i) => {
           <td className={styles.no}>{s.no}</td>
           <td className={styles.label}>{s.label}</td>
           <td className={styles.value} colSpan={D}>
-            <Val v={d[s.field]} />
+            <Val v={d[s.field]} isArea={s.isArea} />
           </td>
         </tr>
       );
@@ -281,7 +316,7 @@ const renderSection = (s, d, i) => {
                 {it.label}
               </td>
               <td className={cx(styles.value, it.total && styles.total)} colSpan={D / 2}>
-                <Val v={d[it.field]} />
+                <Val v={d[it.field]} isArea={s.isArea} />
               </td>
             </tr>
           ))}
@@ -339,11 +374,20 @@ const renderSection = (s, d, i) => {
               >
                 <td className={cx(styles.no, r.sub && styles.subNo)}>{r.no}</td>
                 <td className={styles.label}>{r.label}</td>
-                {r.cells.map((c, k) => (
-                  <td key={k} className={styles.cell} colSpan={span}>
-                    <Val v={c} zero={s.zero} />
-                  </td>
-                ))}
+                {r.cells.map((c, k) => {
+                  // For Section 27, the 0th index is count (not area), 1st index is area.
+                  // For other matrices with isArea=true, all cells are treated as area.
+                  let cellIsArea = s.isArea;
+                  if (s.no === '27') {
+                    cellIsArea = k === 1; 
+                  }
+
+                  return (
+                    <td key={k} className={styles.cell} colSpan={span}>
+                      <Val v={c} zero={s.zero} isArea={cellIsArea} />
+                    </td>
+                  );
+                })}
               </tr>
             ))
           )}

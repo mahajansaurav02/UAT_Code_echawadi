@@ -167,13 +167,17 @@ const Login = () => {
       await new Promise((resolve) => setTimeout(resolve, 100));
 
       if (res.status === 200 && validateCaptcha(user_captcha_value) === true) {
-        console.log(res.data, 'checkk main dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
         // Successful login logic
         Cookies.set('encoded', res.data.encodedKey, {
           secure: true,
           sameSite: 'strict',
           path: '/',
         });
+  if (res.data.talukaLst && res.data.talukaLst.length > 0) {
+  localStorage.setItem('talukaList', JSON.stringify(res.data.talukaLst));
+} else {
+  localStorage.removeItem('talukaList');
+}
         details(
           res.data.challanHeads,
           res.data.servarthId,
@@ -227,7 +231,7 @@ const Login = () => {
             //   }),
             //   2,
             // );
-            history.push('/dashboard');
+            history.push('/homepageCollector');
           } else if (ROLES[0] === 'ROLE_DYSLR') {
             history.push('/homepageDYSLR');
           } else {

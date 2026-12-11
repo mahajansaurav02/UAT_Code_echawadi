@@ -140,6 +140,26 @@ export default defineConfig({
         },
       ],
     },
+      {
+      path: '/homepageCollector',
+      //name: 'Home Page ',
+      // icon: 'smile',
+      routes: [
+        // {
+        //   path: '/homepage',
+        //   redirect: '/homepage',
+        // },
+        {
+          //name: 'Home Page',
+          // icon: 'smile',
+          path: '/homepageCollector',
+          component: './homepageCollector',
+        },
+        {
+          component: '404',
+        },
+      ],
+    },
     {
       path: '/village-selection',
       name: 'Village Selection',

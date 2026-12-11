@@ -54,7 +54,7 @@ export default {
     'gramAdarshTakta.TarunMandal': 'तरुण मंडळ',
     'gramAdarshTakta.BhajaniMandal': 'भजनी मंडळ',
     'gramAdarshTakta.library': 'ग्रंथालय',
-    'gramAdarshTakta.NearestRailwayStationandDistance': 'निकटतम रेल्वे स्थानक आणि त्याचे गावा- पासून अंतर.',
+    'gramAdarshTakta.NearestRailwayStationandDistance': 'निकटतम रेल्वे स्थानक आणि त्याचे गावा- पासून अंतर. (स्टेशन नाव आणि किलोमीटर )',
     'gramAdarshTakta.chavadi': 'चावडी',
 
 
