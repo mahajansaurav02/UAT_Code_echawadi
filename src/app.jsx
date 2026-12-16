@@ -1080,13 +1080,13 @@ export const layout = ({ initialState }) => {
       //       path: '/dashboard/analysis',
       //       component: './dashboard/analysis',
       //     },
-      //     {
-      //       name: 'Mis',
-      //       icon: 'smile',
-      //       path: '/dashboard/collectorMis',
-      //       component: './dashboard/collectorMis',
-      //       layout: false,
-      //     },
+         {
+        path: '/dashboard/collectorMis',
+        name: <span style={{ color: '#ffffff' }}>View MIS</span>, // 👈 Forces white text
+        icon: <DashboardOutlined  style={{ color: '#ffffff' }} />, // Added icon for proper alignment & visual weight
+        component: './dashboard/collectorMis',
+        layout: false,
+      },
       //     // {
       //     //   name: 'Supervisor Dashboard',
       //     //   icon: 'smile',
@@ -1153,6 +1153,152 @@ export const layout = ({ initialState }) => {
         layout: false,
       },
     ],
+
+
+
+     ROLE_MANDAL_ADHIKARI: [
+      {
+        path: '/user',
+        layout: false,
+        routes: [
+          {
+            path: '/user/login',
+            layout: false,
+            name: 'login',
+            component: './user/Login',
+          },
+          {
+            path: '/user',
+            redirect: '/user/login',
+          },
+          // {
+          //   name: 'register-result',
+          //   icon: 'smile',
+          //   path: '/user/register-result',
+          //   component: './user/register-result',
+          // },
+          // {
+          //   name: 'register',
+          //   icon: 'smile',
+          //   path: '/user/register',
+          //   component: './user/register',
+          // },
+          {
+            component: '404',
+          },
+        ],
+      },
+      {
+        path: '/homepage',
+        //name: 'Home Page ',
+        // icon: 'smile',
+        routes: [
+          // {
+          //   path: '/homepage',
+          //   redirect: '/homepage',
+          // },
+          {
+            //name: 'Home Page',
+            // icon: 'smile',
+            path: '/homepage',
+            component: './homepage',
+          },
+          {
+            component: '404',
+          },
+        ],
+      },
+
+      // {
+      //   path: '/dashboard',
+      //   name: 'dashboard',
+      //   icon: <DashboardOutlined />,
+      //   routes: [
+      //     {
+      //       path: '/dashboard',
+      //       redirect: '/dashboard/analysis',
+      //     },
+      //     {
+      //       name: 'Collector Dashboard',
+      //       icon: 'smile',
+      //       path: '/dashboard/analysis',
+      //       component: './dashboard/analysis',
+      //     },
+         {
+        path: '/dashboard/collectorMis',
+        name: <span style={{ color: '#ffffff' }}>View MIS</span>, // 👈 Forces white text
+        icon: <DashboardOutlined  style={{ color: '#ffffff' }} />, // Added icon for proper alignment & visual weight
+        component: './dashboard/collectorMis',
+        layout: false,
+      },
+      //     // {
+      //     //   name: 'Supervisor Dashboard',
+      //     //   icon: 'smile',
+      //     //   path: '/dashboard/Supervisor-Dashboard',
+      //     //   component: './dashboard/Supervisor-Dashboard',
+      //     // },
+
+      //     {
+      //       component: '404',
+      //     },
+      //   ],
+      // },
+      {
+        path: '/all-villages',
+        redirect: '/reports/All-Village-Report',
+      },
+      {
+        path: '/reports/All-Village-Search-Data1',
+        component: './reports/All-Village-Search-Data1',
+      },
+      {
+        path: '/reports/Echawadi-vasuli-report',
+        component: './reports/Echawadi-vasuli-report',
+      },
+      {
+        path: '/reports/Online-Village-Count-Report',
+        component: './reports/Online-Village-Count-Report',
+      },
+      {
+        path: '/reports/Total-Phase-1-Login-Report',
+        component: './reports/Total-Phase-1-Login-Report',
+      },
+      {
+        path: '/reports/Total-Phase-1-Villages-Report',
+        component: './reports/Total-Phase-1-Villages-Report',
+      },
+      {
+        path: '/reports/Magni_Nichti_Keleli_Gaoan_Sankhya',
+        component: './reports/Magni_Nichti_Keleli_Gaoan_Sankhya',
+      },
+      {
+        path: '/reports/Magni_Nichti_Na_Karta_Vasuli_SuruKelelya_GaoanSankhya',
+        component: './reports/Magni_Nichti_Na_Karta_Vasuli_SuruKelelya_GaoanSankhya',
+      },
+      {
+        path: '/reports/Wasuli_without_single_demand',
+        component: './reports/Wasuli_without_single_demand',
+      },
+      {
+        path: '/reports/Vasuli_Zalelya_Gawanchi_Sankhya',
+        component: './reports/Vasuli_Zalelya_Gawanchi_Sankhya',
+      },
+      {
+        path: '/reports/Goannamune_Purna_Bharlyababat_Ghoshna_Keleli_Gaon_Sankhya',
+        component: './reports/Goannamune_Purna_Bharlyababat_Ghoshna_Keleli_Gaon_Sankhya',
+      },
+      {
+        path: '/reports/Dyslr_akarband_bharnyasathi_kamkajsurukele',
+        component: './reports/Dyslr_akarband_bharnyasathi_kamkajsurukele',
+      },
+      {
+        path: '/*',
+        component: '404',
+        layout: false,
+      },
+    ],
+
+
     ROLE_DYSLR: [
       {
         path: '/user',

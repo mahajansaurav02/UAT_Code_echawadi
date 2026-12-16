@@ -160,6 +160,26 @@ export default defineConfig({
         },
       ],
     },
+     {
+      path: '/homepageMandal',
+      //name: 'Home Page ',
+      // icon: 'smile',
+      routes: [
+        // {
+        //   path: '/homepage',
+        //   redirect: '/homepage',
+        // },
+        {
+          //name: 'Home Page',
+          // icon: 'smile',
+          path: '/homepageMandal',
+          component: './homepageMandal',
+        },
+        {
+          component: '404',
+        },
+      ],
+    },
     {
       path: '/village-selection',
       name: 'Village Selection',

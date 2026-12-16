@@ -234,7 +234,13 @@ const Login = () => {
             history.push('/homepageCollector');
           } else if (ROLES[0] === 'ROLE_DYSLR') {
             history.push('/homepageDYSLR');
-          } else {
+            }else if (ROLES[0] === 'ROLE_MANDAL_ADHIKARI') {
+            history.push('/homepageMandal');
+          } 
+          else if (ROLES[0] === 'ROLE_SDO') {
+            history.push('/homepageCollector');
+          } 
+          else {
             history.push('/homepageThalati');
           }
         } else {

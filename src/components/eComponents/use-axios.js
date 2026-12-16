@@ -14,7 +14,7 @@ const useAxios = () => {
   const mhrDbName = localStorage.getItem('mhrDbName');
   const mhrSchemaName = localStorage.getItem('mhrSchemaName');
   const servarthId = localStorage.getItem('servarthId');
-  const langType = localStorage.getItem('umi_locale') === 'ma-IN' ? 'mr-IN' : 'en-US';
+  const langType = localStorage.getItem('umi_locale') === 'en-US' ? 'en-US-IN' : 'mr-IN';
 
   const refreshPromiseRef = useRef(null);
   const accessTokenRef = useRef(null);

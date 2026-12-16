@@ -26,10 +26,10 @@ const SECTIONS = [
     no: '4',
     title: 'खातेदारांची संख्या व त्यांच्या भोगवट्याखालील जमिनीचे क्षेत्र',
     head: ['संख्या', 'क्षेत्र'],
-    isArea: true, // Indicating this matrix has area values
+    isArea: true,
     rows: [
-      { label: '2.023 हेक्टर पेक्षा जास्त', fields: ['khataCountAbove2023', 'khatedarBhogwataAreaGrater'] },
-      { label: '2.023 हेक्टर पेक्षा कमी', fields: ['khataCountBelow2023', 'khatedarBhogwataAreaLess'] },
+      { label: '2.023 हेक्टर पेक्षा जास्त', fields: ['khatedarBhogwataCountGrater', 'khatedarBhogwataAreaGrater'] },
+      { label: '2.023 हेक्टर पेक्षा कमी', fields: ['khatedarBhogwataCountless', 'khatedarBhogwataAreaLess'] },
     ],
   },
 
@@ -84,7 +84,7 @@ const SECTIONS = [
     labelHead: 'पिकाचे नाव',
     head: ['बागायती (क्षेत्र)', 'कोरडवाहू (क्षेत्र)', 'इतर (क्षेत्र)', 'एकूण (क्षेत्र)'],
     zero: true,
-    isArea: true, // All cells in this matrix are areas
+    isArea: true,
     rows: (d) =>
       (d.cropAreas || []).map((c, i) => ({
         no: i + 1,
@@ -121,7 +121,6 @@ const SECTIONS = [
     title: fm('etarMahsulMagani'),
     labelHead: 'उपकर / योजना',
     head: ['चालू वर्ष', 'मागील वर्ष'],
-    // Changed to a function to calculate the total row dynamically
     rows: (d) => {
       const currentShikshan = Number(d.educationalCessCurrent) || 0;
       const currentRojgar = Number(d.employeeGuaranteeSchemeCurrent) || 0;
@@ -129,27 +128,27 @@ const SECTIONS = [
       const prevRojgar = Number(d.employeeGuaranteeSchemePrevious) || 0;
 
       return [
-        { 
-          no: 'अ', 
-          label: 'शिक्षण उपकर', 
-          cells: [d.educationalCessCurrent, d.educationalCessPrevious] 
+        {
+          no: 'अ',
+          label: 'शिक्षण उपकर',
+          cells: [d.educationalCessCurrent, d.educationalCessPrevious],
         },
         {
           no: 'ब',
           label: 'रोजगार हमी',
           cells: [d.employeeGuaranteeSchemeCurrent, d.employeeGuaranteeSchemePrevious],
         },
-        { 
-          no: '', 
-          label: 'एकूण', 
-          cells: [currentShikshan + currentRojgar, prevShikshan + prevRojgar], 
-          total: true 
+        {
+          no: '',
+          label: 'एकूण',
+          cells: [currentShikshan + currentRojgar, prevShikshan + prevRojgar],
+          total: true,
         },
       ];
     },
   },
 
-  { kind: 'row', no: '23', label: fm('rainfall'), field: 'averageRainfall', isArea: true }, // Treating rainfall as area for decimal formatting
+  { kind: 'row', no: '23', label: fm('rainfall'), field: 'averageRainfall', isArea: true },
 
   {
     kind: 'matrix',
@@ -189,7 +188,7 @@ const SECTIONS = [
     labelHead: 'साधनाचे नाव',
     head: ['संख्या', 'क्षेत्रफळ (हेक्टर.आर)'],
     zero: true,
-    isArea: true, // Indicates the cells in the 'क्षेत्रफळ' column should be formatted
+    isArea: true,
     rows: [
       { no: '१', label: 'कालवे', fields: ['irrKalwaCount', 'irrKalwaArea'] },
       { no: '२', label: 'बांध', fields: ['irrBandhCount', 'irrBandhArea'] },
@@ -220,7 +219,6 @@ const SECTIONS = [
   },
 
   {
-    // letters A, B, C… are generated from the row position
     kind: 'list',
     no: '29',
     title: 'सार्वजनिक आणि सहकारी संस्था',
@@ -232,7 +230,6 @@ const SECTIONS = [
       { label: fm('postOffice'), field: 'postalOffice' },
       { label: fm('primarySchool'), field: 'primarySchool' },
       { label: fm('secondarySchool'), field: 'secondarySchool' },
-      // TODO: original code reads `secondarySchool` here too – point this at the madhyamik field
       { label: fm('madhyamikSchool'), field: 'secondarySchool' },
       { label: fm('colleges'), field: 'college' },
       { label: fm('hospitals'), field: 'publicHospital' },
@@ -248,6 +245,24 @@ const SECTIONS = [
   { kind: 'row', no: '31', label: fm('Sarpanch'), field: 'sarpanchName' },
   { kind: 'row', no: '32', label: fm('PolicePatil'), field: 'policePatilName' },
   { kind: 'row', no: '33', label: fm('kotval'), field: 'kotwalName' },
+
+  // ==================== NEW: WADA DETAILS TABLE ====================
+  {
+    kind: 'matrix',
+    no: '34',
+    title: 'गावातील वाड्यांची नावे व त्यांची लोकसंख्या',
+    noHead: 'अ. क्र.',
+    labelHead: 'वाड्याचे नाव',
+    head: ['लोकसंख्या'],
+    zero: true,
+    rows: (d) =>
+      (d.wadaInformationList || []).map((w, i) => ({
+        no: i + 1,
+        label: w.wadaName || `वाडा ${i + 1}`,
+        cells: [w.wadaPopulation],
+      })),
+  },
+  // ================================================================
 ];
 
 /* ------------------------------------------------------------------ */
@@ -256,16 +271,13 @@ const SECTIONS = [
 const cx = (...c) => c.filter(Boolean).join(' ');
 const isEmpty = (v) => v === null || v === undefined || v === '';
 
-// Helper to format Area and Rainfall specifically
 const formatNumber = (val) => {
-  if (isEmpty(val)) return val; // Let Val component handle missing values
+  if (isEmpty(val)) return val;
   const num = Number(val);
   if (isNaN(num)) return val;
-  // Will format 121 to "121.00" and 121.1 to "121.10"
   return num.toFixed(2);
 };
 
-// Missing value → faint dash (or 0 where the original report showed 0)
 const Val = ({ v, zero, isArea }) => {
   if (isEmpty(v)) {
     return zero ? <>0.00</> : <span className={styles.empty}>—</span>;
@@ -284,7 +296,6 @@ const Band = ({ no, title }) => (
 
 const renderSection = (s, d, i) => {
   switch (s.kind) {
-    // single label → single value
     case 'row':
       return (
         <tr key={i} className={styles.row}>
@@ -296,7 +307,6 @@ const renderSection = (s, d, i) => {
         </tr>
       );
 
-    // one label spanning several sub-label → value rows
     case 'group':
       return (
         <React.Fragment key={i}>
@@ -323,7 +333,6 @@ const renderSection = (s, d, i) => {
         </React.Fragment>
       );
 
-    // band + lettered (A, B, C…) rows
     case 'list':
       return (
         <React.Fragment key={i}>
@@ -340,7 +349,6 @@ const renderSection = (s, d, i) => {
         </React.Fragment>
       );
 
-    // band + column heads + rows of values
     case 'matrix': {
       const span = D / s.head.length;
       const rows =
@@ -375,11 +383,9 @@ const renderSection = (s, d, i) => {
                 <td className={cx(styles.no, r.sub && styles.subNo)}>{r.no}</td>
                 <td className={styles.label}>{r.label}</td>
                 {r.cells.map((c, k) => {
-                  // For Section 27, the 0th index is count (not area), 1st index is area.
-                  // For other matrices with isArea=true, all cells are treated as area.
                   let cellIsArea = s.isArea;
                   if (s.no === '27') {
-                    cellIsArea = k === 1; 
+                    cellIsArea = k === 1;
                   }
 
                   return (
@@ -405,70 +411,71 @@ const renderSection = (s, d, i) => {
 /* ------------------------------------------------------------------ */
 const ComponentToPrint = React.forwardRef(
   ({ village, taluka, district, data, onDownloadPdf, pdfLoading }, ref) => {
-  const d = data || {};
+    const d = data || {};
 
-  return (
-    <div style={{ padding: 13 }} ref={ref}>
-      <div className={styles.sheet}>
-        <div className={cx(styles.toolbar, styles.noPrint)} data-html2canvas-ignore="true">
-          <button
-            type="button"
-            className={styles.actionBtn}
-            onClick={onDownloadPdf}
-            disabled={pdfLoading}
-          >
-            {pdfLoading ? 'Preparing PDF…' : 'Download as PDF'}
-          </button>
-          <ReactHtmlTableToExcel
-            id="test-table-xls-button"
-            className={styles.actionBtn}
-            table="table-to-xls"
-            filename="Reportxls"
-            sheet="tablexls"
-            buttonText="Download as XLS"
-          />
-        </div>
+    return (
+      <div style={{ padding: 13 }} ref={ref}>
+        <div className={styles.sheet}>
+          <div className={cx(styles.toolbar, styles.noPrint)} data-html2canvas-ignore="true">
+            <button
+              type="button"
+              className={styles.actionBtn}
+              onClick={onDownloadPdf}
+              disabled={pdfLoading}
+            >
+              {pdfLoading ? 'Preparing PDF…' : 'Download as PDF'}
+            </button>
+            <ReactHtmlTableToExcel
+              id="test-table-xls-button"
+              className={styles.actionBtn}
+              table="table-to-xls"
+              filename="Reportxls"
+              sheet="tablexls"
+              buttonText="Download as XLS"
+            />
+          </div>
 
-        <div className={styles.scroll}>
-          <table id="table-to-xls" className={styles.table}>
-            <colgroup>
-              <col style={{ width: 64 }} />
-              <col style={{ width: '32%' }} />
-              <col />
-              <col />
-              <col />
-              <col />
-            </colgroup>
+          <div className={styles.scroll}>
+            <table id="table-to-xls" className={styles.table}>
+              <colgroup>
+                <col style={{ width: 64 }} />
+                <col style={{ width: '32%' }} />
+                <col />
+                <col />
+                <col />
+                <col />
+              </colgroup>
 
-            <thead>
-              <tr>
-                <th colSpan={D + 2} className={styles.title}>
-                  <h2>{fm('heading')}</h2>
-                </th>
-              </tr>
-              <tr className={styles.metaRow}>
-                <th colSpan={2}>
-                  <span className={styles.metaKey}>गाव</span>
-                  <span className={styles.metaVal}>{village || '—'}</span>
-                </th>
-                <th colSpan={2}>
-                  <span className={styles.metaKey}>तालुका</span>
-                  <span className={styles.metaVal}>{taluka || '—'}</span>
-                </th>
-                <th colSpan={2}>
-                  <span className={styles.metaKey}>जिल्हा</span>
-                  <span className={styles.metaVal}>{district || '—'}</span>
-                </th>
-              </tr>
-            </thead>
+              <thead>
+                <tr>
+                  <th colSpan={D + 2} className={styles.title}>
+                    <h2>{fm('heading')}</h2>
+                  </th>
+                </tr>
+                <tr className={styles.metaRow}>
+                  <th colSpan={2}>
+                    <span className={styles.metaKey}>गाव</span>
+                    <span className={styles.metaVal}>{village || '—'}</span>
+                  </th>
+                  <th colSpan={2}>
+                    <span className={styles.metaKey}>तालुका</span>
+                    <span className={styles.metaVal}>{taluka || '—'}</span>
+                  </th>
+                  <th colSpan={2}>
+                    <span className={styles.metaKey}>जिल्हा</span>
+                    <span className={styles.metaVal}>{district || '—'}</span>
+                  </th>
+                </tr>
+              </thead>
 
-            <tbody>{SECTIONS.map((s, i) => renderSection(s, d, i))}</tbody>
-          </table>
+              <tbody>{SECTIONS.map((s, i) => renderSection(s, d, i))}</tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
-  );
-});
+    );
+  },
+);
 ComponentToPrint.displayName = 'ComponentToPrint';
 
 /* ------------------------------------------------------------------ */
@@ -552,8 +559,6 @@ function GramAdarshTakta() {
     }
   };
 
-  // html2pdf.js rasterises the rendered sheet, so Marathi (Devanagari) text and the
-  // table design come out exactly as on screen. Loaded on click to keep the bundle small.
   const handleDownloadPdf = async () => {
     if (!data || Object.keys(data).length === 0) {
       message.info('Please fetch the data first');
@@ -570,7 +575,7 @@ function GramAdarshTakta() {
 
       await html2pdf()
         .set({
-          margin: [8, 8, 8, 8], // mm
+          margin: [8, 8, 8, 8],
           filename: `GramAdarshTakta_${safe(textVillage)}_${safe(revenueYear)}.pdf`,
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
